@@ -74,51 +74,51 @@
 <!-- Stars -->
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0;-3 0;0 0" dur="60s" repeatCount="indefinite"/>
-<rect x="6" y="51" width="2" height="2" fill="#ffffff" opacity="0.8"/>
-<rect x="185" y="29" width="2" height="2" fill="#ffffff" opacity="0.6"/>
-<rect x="244" y="60" width="2" height="2" fill="#ffffff" opacity="0.7"/>
-<rect x="245" y="14" width="2" height="2" fill="#ffffff" opacity="0.5"/>
-<rect x="310" y="10" width="2" height="2" fill="#ffffff" opacity="0.3"/>
-<rect x="71" y="17" width="2" height="2" fill="#ffffff" opacity="0.8"/>
-<rect x="295" y="57" width="2" height="2" fill="#ffffff" opacity="0.8"/>
-<rect x="135" y="34" width="2" height="2" fill="#ffffff" opacity="0.5"/>
-<rect x="133" y="29" width="2" height="2" fill="#ffffff" opacity="0.5"/>
-<rect x="309" y="30" width="2" height="2" fill="#ffffff" opacity="0.7"/>
-<rect x="100" y="31" width="2" height="2" fill="#ffffff" opacity="0.3"/>
-<rect x="271" y="48" width="2" height="2" fill="#ffffff" opacity="0.4"/>
-<rect x="49" y="32" width="2" height="2" fill="#ffffff" opacity="0.4"/>
-<rect x="173" y="39" width="2" height="2" fill="#ffffff" opacity="0.3"/>
-<rect x="256" y="6" width="2" height="2" fill="#ffffff" opacity="0.7"/>
-<rect x="82" y="23" width="2" height="2" fill="#ffffff" opacity="0.7"/>
-<rect x="356" y="29" width="2" height="2" fill="#ffffff" opacity="0.5"/>
-<rect x="8" y="22" width="2" height="2" fill="#ffffff" opacity="0.8"/>
-<rect x="165" y="29" width="2" height="2" fill="#ffffff" opacity="0.6"/>
-<rect x="354" y="55" width="2" height="2" fill="#ffffff" opacity="0.8"/>
+<rect x="30" y="4" width="2" height="2" fill="#ffffff" opacity="0.6"/>
+<rect x="360" y="22" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="278" y="5" width="2" height="2" fill="#ffffff" opacity="0.6"/>
+<rect x="228" y="13" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="350" y="60" width="2" height="2" fill="#ffffff" opacity="0.3"/>
+<rect x="73" y="35" width="2" height="2" fill="#ffffff" opacity="0.6"/>
+<rect x="342" y="39" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="183" y="60" width="2" height="2" fill="#ffffff" opacity="0.4"/>
+<rect x="26" y="10" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="195" y="41" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="19" y="29" width="2" height="2" fill="#ffffff" opacity="0.5"/>
+<rect x="140" y="54" width="2" height="2" fill="#ffffff" opacity="0.6"/>
+<rect x="204" y="20" width="2" height="2" fill="#ffffff" opacity="0.3"/>
+<rect x="364" y="33" width="2" height="2" fill="#ffffff" opacity="0.6"/>
+<rect x="260" y="28" width="2" height="2" fill="#ffffff" opacity="0.5"/>
+<rect x="98" y="44" width="2" height="2" fill="#ffffff" opacity="0.7"/>
+<rect x="263" y="42" width="2" height="2" fill="#ffffff" opacity="0.5"/>
+<rect x="119" y="30" width="2" height="2" fill="#ffffff" opacity="0.4"/>
+<rect x="218" y="16" width="2" height="2" fill="#ffffff" opacity="0.4"/>
+<rect x="21" y="31" width="2" height="2" fill="#ffffff" opacity="0.7"/>
 </g>
 <!-- Weather -->
-<rect x="192" y="-13" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-19 390" dur="4.3s" begin="2.36s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.3s" begin="2.36s" repeatCount="indefinite"/>
+<rect x="111" y="-11" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="14 390" dur="3.26s" begin="0.18s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.26s" begin="0.18s" repeatCount="indefinite"/>
 </rect>
-<rect x="126" y="-5" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="4 390" dur="3.55s" begin="0.59s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.55s" begin="0.59s" repeatCount="indefinite"/>
+<rect x="63" y="-2" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-9 390" dur="4.72s" begin="2.06s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.72s" begin="2.06s" repeatCount="indefinite"/>
 </rect>
-<rect x="33" y="-9" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="11 390" dur="4.04s" begin="1.58s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.04s" begin="1.58s" repeatCount="indefinite"/>
+<rect x="29" y="-9" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-10 390" dur="3.96s" begin="3.21s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.96s" begin="3.21s" repeatCount="indefinite"/>
 </rect>
-<rect x="77" y="0" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-20 390" dur="3.8s" begin="1.89s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.8s" begin="1.89s" repeatCount="indefinite"/>
+<rect x="215" y="-12" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-11 390" dur="5.22s" begin="0.79s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.22s" begin="0.79s" repeatCount="indefinite"/>
 </rect>
-<rect x="259" y="-11" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-3 390" dur="5.26s" begin="1.08s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.26s" begin="1.08s" repeatCount="indefinite"/>
+<rect x="14" y="-14" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-2 390" dur="3.65s" begin="2.31s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.65s" begin="2.31s" repeatCount="indefinite"/>
 </rect>
-<rect x="150" y="-10" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="4 390" dur="3.34s" begin="1.28s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.34s" begin="1.28s" repeatCount="indefinite"/>
+<rect x="32" y="-7" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="11 390" dur="5.71s" begin="2.94s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.71s" begin="2.94s" repeatCount="indefinite"/>
 </rect>
 <!-- Ground (winter) -->
 <rect x="0" y="346" width="4" height="4" fill="#1a2a1a"/>
@@ -220,7 +220,7 @@
 <rect x="384" y="346" width="4" height="4" fill="#405972"/>
 <rect x="388" y="346" width="4" height="4" fill="#3d556d"/>
 <rect x="392" y="346" width="4" height="4" fill="#4f6a86"/>
-<rect x="396" y="346" width="4" height="4" fill="#3a526a"/>
+<rect x="396" y="346" width="4" height="4" fill="#445d77"/>
 <rect x="0" y="350" width="4" height="4" fill="#4a5a48"/>
 <rect x="4" y="350" width="4" height="4" fill="#5a6a58"/>
 <rect x="8" y="350" width="4" height="4" fill="#4a5a48"/>
@@ -391,99 +391,88 @@
 <rect x="208" y="322" width="4" height="4" fill="#3d6b35" opacity="0.85"/>
 <!-- Leaves -->
 <g>
-<animateTransform attributeName="transform" type="translate" from="136 180" to="113 346" dur="4.08s" begin="0.64s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.82s" begin="3.9s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-0" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="308 200" to="309 346" dur="2.6s" begin="3.27s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.52s" begin="5.35s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-0" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="284 164" to="283 346" dur="4.07s" begin="1.89s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.81s" begin="5.15s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="144 172" to="135 346" dur="3.59s" begin="2.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.72s" begin="5.77s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-1" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="64 196" to="51 346" dur="2.88s" begin="4.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.58s" begin="7.1s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-1" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="288 184" to="283 346" dur="2.51s" begin="4.95s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.5s" begin="6.96s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-3" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="304 148" to="283 346" dur="2.92s" begin="3.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.58s" begin="5.54s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="300 144" to="291 346" dur="4.18s" begin="3.57s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.84s" begin="6.91s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-0" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="184 108" to="196 346" dur="2.84s" begin="0.09s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.57s" begin="2.36s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="264 164" to="238 346" dur="4.04s" begin="1.02s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.81s" begin="4.25s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-0" x="0" y="0"/>
+</g>
+<g>
+<animateTransform attributeName="transform" type="translate" from="348 192" to="357 346" dur="3.81s" begin="4.32s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.76s" begin="7.37s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="116 116" to="122 346" dur="3.53s" begin="0.99s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.71s" begin="3.81s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-1" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="140 196" to="157 346" dur="3.97s" begin="1.33s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.79s" begin="4.51s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-2" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="236 200" to="236 346" dur="3.13s" begin="0.92s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.63s" begin="3.42s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-1" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="132 132" to="130 346" dur="3.95s" begin="0.45s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.79s" begin="3.61s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="256 136" to="255 346" dur="4.25s" begin="4.93s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.85s" begin="8.33s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-3" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.46s" fill="freeze"/>
-<use href="#leaf-0" x="340" y="152"/>
+<animateTransform attributeName="transform" type="translate" from="216 188" to="190 346" dur="4.29s" begin="3.69s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.86s" begin="7.12s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.3s" fill="freeze"/>
-<use href="#leaf-2" x="80" y="220"/>
+<animateTransform attributeName="transform" type="translate" from="80 164" to="107 346" dur="3.05s" begin="0.74s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.61s" begin="3.18s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-3" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.35s" fill="freeze"/>
-<use href="#leaf-3" x="148" y="196"/>
+<animateTransform attributeName="transform" type="translate" from="104 180" to="77 346" dur="3.71s" begin="3.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.74s" begin="5.97s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-0" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.01s" fill="freeze"/>
-<use href="#leaf-2" x="312" y="180"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.87s" fill="freeze"/>
+<use href="#leaf-0" x="284" y="160"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.28s" fill="freeze"/>
-<use href="#leaf-2" x="224" y="120"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.58s" fill="freeze"/>
+<use href="#leaf-0" x="132" y="124"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.75s" fill="freeze"/>
-<use href="#leaf-2" x="180" y="136"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.13s" fill="freeze"/>
+<use href="#leaf-3" x="172" y="196"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.4s" fill="freeze"/>
-<use href="#leaf-1" x="204" y="220"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.89s" fill="freeze"/>
+<use href="#leaf-0" x="192" y="140"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.48s" fill="freeze"/>
-<use href="#leaf-1" x="268" y="164"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.7s" fill="freeze"/>
+<use href="#leaf-0" x="264" y="116"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.95s" fill="freeze"/>
-<use href="#leaf-1" x="344" y="208"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.98s" fill="freeze"/>
+<use href="#leaf-1" x="276" y="124"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.79s" fill="freeze"/>
-<use href="#leaf-2" x="240" y="172"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.87s" fill="freeze"/>
+<use href="#leaf-1" x="260" y="140"/>
+</g>
+<g>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.61s" fill="freeze"/>
+<use href="#leaf-1" x="216" y="168"/>
+</g>
+<g>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.3s" fill="freeze"/>
+<use href="#leaf-1" x="264" y="132"/>
+</g>
+<g>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.99s" fill="freeze"/>
+<use href="#leaf-0" x="228" y="164"/>
+</g>
+<g>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.31s" fill="freeze"/>
+<use href="#leaf-0" x="180" y="168"/>
 </g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 33 270;-3.3 33 270;3.3 33 270;-3.3 33 270;0 33 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.2s" begin="0.0s" repeatCount="indefinite"/>
@@ -499,8 +488,6 @@
 <use href="#leaf-0" x="68" y="216"/>
 <use href="#leaf-2" x="124" y="160"/>
 <use href="#leaf-2" x="116" y="132"/>
-<use href="#leaf-3" x="80" y="164"/>
-<use href="#leaf-0" x="104" y="180"/>
 <use href="#leaf-3" x="68" y="204"/>
 <use href="#leaf-3" x="84" y="212"/>
 <use href="#leaf-2" x="72" y="164"/>
@@ -508,16 +495,17 @@
 <use href="#leaf-2" x="96" y="156"/>
 <use href="#leaf-2" x="104" y="208"/>
 <use href="#leaf-0" x="72" y="212"/>
+<use href="#leaf-2" x="80" y="220"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 165 270;-3.3 165 270;3.3 165 270;-3.3 165 270;0 165 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.8s" begin="0.5s" repeatCount="indefinite"/>
 <use href="#leaf-1" x="192" y="204"/>
 <use href="#leaf-3" x="192" y="200"/>
+<use href="#leaf-3" x="148" y="196"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 165 270;-3.3 165 270;3.3 165 270;-3.3 165 270;0 165 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.8s" begin="0.5s" repeatCount="indefinite"/>
 <use href="#leaf-0" x="152" y="172"/>
-<use href="#leaf-1" x="144" y="172"/>
 <use href="#leaf-1" x="164" y="148"/>
 <use href="#leaf-2" x="148" y="108"/>
 <use href="#leaf-3" x="156" y="100"/>
@@ -536,12 +524,13 @@
 <use href="#leaf-2" x="184" y="152"/>
 <use href="#leaf-0" x="180" y="132"/>
 <use href="#leaf-1" x="160" y="156"/>
+<use href="#leaf-2" x="180" y="136"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 231 270;-3.3 231 270;3.3 231 270;-3.3 231 270;0 231 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.1s" begin="0.75s" repeatCount="indefinite"/>
-<use href="#leaf-2" x="216" y="188"/>
 <use href="#leaf-0" x="256" y="208"/>
 <use href="#leaf-2" x="212" y="188"/>
+<use href="#leaf-1" x="204" y="220"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 231 270;-3.3 231 270;3.3 231 270;-3.3 231 270;0 231 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.1s" begin="0.75s" repeatCount="indefinite"/>
@@ -551,7 +540,6 @@
 <use href="#leaf-2" x="260" y="108"/>
 <use href="#leaf-1" x="232" y="104"/>
 <use href="#leaf-2" x="220" y="176"/>
-<use href="#leaf-3" x="256" y="136"/>
 <use href="#leaf-2" x="260" y="148"/>
 <use href="#leaf-2" x="244" y="132"/>
 <use href="#leaf-3" x="232" y="148"/>
@@ -560,6 +548,8 @@
 <use href="#leaf-0" x="228" y="176"/>
 <use href="#leaf-1" x="220" y="156"/>
 <use href="#leaf-0" x="216" y="180"/>
+<use href="#leaf-2" x="224" y="120"/>
+<use href="#leaf-2" x="240" y="172"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 297 270;-3.3 297 270;3.3 297 270;-3.3 297 270;0 297 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.4s" begin="1.0s" repeatCount="indefinite"/>
@@ -568,9 +558,7 @@
 <use href="#leaf-0" x="280" y="188"/>
 <use href="#leaf-0" x="316" y="208"/>
 <use href="#leaf-0" x="272" y="116"/>
-<use href="#leaf-0" x="300" y="144"/>
 <use href="#leaf-3" x="276" y="168"/>
-<use href="#leaf-0" x="264" y="164"/>
 <use href="#leaf-2" x="292" y="120"/>
 <use href="#leaf-1" x="324" y="204"/>
 <use href="#leaf-0" x="320" y="200"/>
@@ -582,16 +570,19 @@
 <use href="#leaf-0" x="324" y="236"/>
 <use href="#leaf-2" x="304" y="176"/>
 <use href="#leaf-0" x="296" y="144"/>
+<use href="#leaf-2" x="312" y="180"/>
+<use href="#leaf-1" x="268" y="164"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 363 270;-3.3 363 270;3.3 363 270;-3.3 363 270;0 363 270" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.7s" begin="1.25s" repeatCount="indefinite"/>
-<use href="#leaf-2" x="348" y="192"/>
 <use href="#leaf-3" x="348" y="196"/>
 <use href="#leaf-0" x="340" y="196"/>
 <use href="#leaf-0" x="340" y="236"/>
 <use href="#leaf-2" x="344" y="212"/>
 <use href="#leaf-2" x="336" y="152"/>
 <use href="#leaf-1" x="340" y="176"/>
+<use href="#leaf-0" x="340" y="152"/>
+<use href="#leaf-1" x="344" y="208"/>
 </g></g>
 <!-- Fruit -->
 <g><use href="#fruit" x="136" y="124"/></g>
