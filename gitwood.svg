@@ -80,41 +80,41 @@
 <rect x="32" y="24" width="4" height="4" fill="#f5d060"/>
 <!-- No stars (daytime) -->
 <!-- Weather -->
-<rect x="252" y="-18" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-15 390" dur="5.69s" begin="2.24s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.69s" begin="2.24s" repeatCount="indefinite"/>
+<rect x="28" y="-15" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="10 390" dur="5.66s" begin="1.78s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.66s" begin="1.78s" repeatCount="indefinite"/>
 </rect>
-<rect x="222" y="-9" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-17 390" dur="5.16s" begin="2.29s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.16s" begin="2.29s" repeatCount="indefinite"/>
+<rect x="119" y="-8" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-11 390" dur="5.56s" begin="0.75s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.56s" begin="0.75s" repeatCount="indefinite"/>
 </rect>
-<rect x="102" y="-5" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-18 390" dur="3.37s" begin="0.85s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.37s" begin="0.85s" repeatCount="indefinite"/>
+<rect x="77" y="-14" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-1 390" dur="4.12s" begin="2.67s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.12s" begin="2.67s" repeatCount="indefinite"/>
 </rect>
-<rect x="165" y="0" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="3 390" dur="3.75s" begin="0.62s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.75s" begin="0.62s" repeatCount="indefinite"/>
+<rect x="313" y="-11" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-12 390" dur="4.69s" begin="3.1s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.69s" begin="3.1s" repeatCount="indefinite"/>
 </rect>
-<rect x="161" y="-1" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-9 390" dur="5.26s" begin="3.78s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="5.26s" begin="3.78s" repeatCount="indefinite"/>
+<rect x="9" y="-11" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-13 390" dur="3.25s" begin="3.21s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.25s" begin="3.21s" repeatCount="indefinite"/>
 </rect>
-<rect x="225" y="-3" width="2" height="2" fill="#ffffff" opacity="0.6">
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-17 390" dur="4.78s" begin="0.91s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="4.78s" begin="0.91s" repeatCount="indefinite"/>
+<rect x="22" y="-6" width="2" height="2" fill="#ffffff" opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-9 390" dur="3.49s" begin="0.08s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="3.49s" begin="0.08s" repeatCount="indefinite"/>
 </rect>
 <g opacity="0.3">
-  <rect x="0" y="34" width="12" height="4" fill="#ffffff"/>
-  <rect x="4" y="30" width="8" height="4" fill="#ffffff"/>
-  <rect x="-4" y="34" width="4" height="4" fill="#ffffff"/>
-  <animateTransform attributeName="transform" type="translate" from="-20 0" to="420 0" dur="33.6s" begin="0.67s" repeatCount="indefinite"/>
+  <rect x="0" y="42" width="12" height="4" fill="#ffffff"/>
+  <rect x="4" y="38" width="8" height="4" fill="#ffffff"/>
+  <rect x="-4" y="42" width="4" height="4" fill="#ffffff"/>
+  <animateTransform attributeName="transform" type="translate" from="-20 0" to="420 0" dur="39.2s" begin="0.37s" repeatCount="indefinite"/>
 </g>
 <g opacity="0.3">
-  <rect x="0" y="18" width="12" height="4" fill="#ffffff"/>
-  <rect x="4" y="14" width="8" height="4" fill="#ffffff"/>
-  <rect x="-4" y="18" width="4" height="4" fill="#ffffff"/>
-  <animateTransform attributeName="transform" type="translate" from="-20 0" to="420 0" dur="46.1s" begin="1.9s" repeatCount="indefinite"/>
+  <rect x="0" y="48" width="12" height="4" fill="#ffffff"/>
+  <rect x="4" y="44" width="8" height="4" fill="#ffffff"/>
+  <rect x="-4" y="48" width="4" height="4" fill="#ffffff"/>
+  <animateTransform attributeName="transform" type="translate" from="-20 0" to="420 0" dur="50.3s" begin="5.4s" repeatCount="indefinite"/>
 </g>
 <!-- Ground (winter) -->
 <rect x="0" y="346" width="4" height="4" fill="#1a2a1a"/>
@@ -130,13 +130,13 @@
 <rect x="40" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="44" y="346" width="4" height="4" fill="#1a2a1a"/>
 <rect x="48" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="52" y="346" width="4" height="4" fill="#1a2a1a"/>
-<rect x="56" y="346" width="4" height="4" fill="#283d51"/>
+<rect x="52" y="346" width="4" height="4" fill="#283c50"/>
+<rect x="56" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="60" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="64" y="346" width="4" height="4" fill="#283d51"/>
-<rect x="68" y="346" width="4" height="4" fill="#1a2a1a"/>
-<rect x="72" y="346" width="4" height="4" fill="#283c50"/>
-<rect x="76" y="346" width="4" height="4" fill="#293d51"/>
+<rect x="68" y="346" width="4" height="4" fill="#283c50"/>
+<rect x="72" y="346" width="4" height="4" fill="#283c51"/>
+<rect x="76" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="80" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="84" y="346" width="4" height="4" fill="#1a2a1a"/>
 <rect x="88" y="346" width="4" height="4" fill="#1a2a1a"/>
@@ -145,78 +145,78 @@
 <rect x="100" y="346" width="4" height="4" fill="#1a2a1a"/>
 <rect x="104" y="346" width="4" height="4" fill="#283c50"/>
 <rect x="108" y="346" width="4" height="4" fill="#283c50"/>
-<rect x="112" y="346" width="4" height="4" fill="#283c50"/>
-<rect x="116" y="346" width="4" height="4" fill="#293d52"/>
-<rect x="120" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="124" y="346" width="4" height="4" fill="#2a3e52"/>
+<rect x="112" y="346" width="4" height="4" fill="#283d51"/>
+<rect x="116" y="346" width="4" height="4" fill="#293d51"/>
+<rect x="120" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="124" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="128" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="132" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="136" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="140" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="144" y="346" width="4" height="4" fill="#293d52"/>
+<rect x="136" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="140" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="144" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="148" y="346" width="4" height="4" fill="#293d52"/>
 <rect x="152" y="346" width="4" height="4" fill="#2a3e53"/>
 <rect x="156" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="160" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="164" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="168" y="346" width="4" height="4" fill="#2a3f54"/>
-<rect x="172" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="176" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="180" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="164" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="168" y="346" width="4" height="4" fill="#2b4055"/>
+<rect x="172" y="346" width="4" height="4" fill="#293d51"/>
+<rect x="176" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="180" y="346" width="4" height="4" fill="#2a3e52"/>
 <rect x="184" y="346" width="4" height="4" fill="#2a3f53"/>
 <rect x="188" y="346" width="4" height="4" fill="#2a3e53"/>
 <rect x="192" y="346" width="4" height="4" fill="#2c4156"/>
-<rect x="196" y="346" width="4" height="4" fill="#2a3e53"/>
-<rect x="200" y="346" width="4" height="4" fill="#2a3e52"/>
-<rect x="204" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="208" y="346" width="4" height="4" fill="#2b4054"/>
-<rect x="212" y="346" width="4" height="4" fill="#2a3e52"/>
-<rect x="216" y="346" width="4" height="4" fill="#2a3e53"/>
-<rect x="220" y="346" width="4" height="4" fill="#2a3f53"/>
+<rect x="196" y="346" width="4" height="4" fill="#2a3e52"/>
+<rect x="200" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="204" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="208" y="346" width="4" height="4" fill="#2b4055"/>
+<rect x="212" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="216" y="346" width="4" height="4" fill="#2a3f54"/>
+<rect x="220" y="346" width="4" height="4" fill="#293e52"/>
 <rect x="224" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="228" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="232" y="346" width="4" height="4" fill="#293d52"/>
-<rect x="236" y="346" width="4" height="4" fill="#293e52"/>
-<rect x="240" y="346" width="4" height="4" fill="#293d52"/>
-<rect x="244" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="248" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="232" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="236" y="346" width="4" height="4" fill="#293d52"/>
+<rect x="240" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="244" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="248" y="346" width="4" height="4" fill="#293e52"/>
 <rect x="252" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="256" y="346" width="4" height="4" fill="#293d52"/>
+<rect x="256" y="346" width="4" height="4" fill="#293d51"/>
 <rect x="260" y="346" width="4" height="4" fill="#293e52"/>
-<rect x="264" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="268" y="346" width="4" height="4" fill="#2a3f53"/>
+<rect x="264" y="346" width="4" height="4" fill="#2b4054"/>
+<rect x="268" y="346" width="4" height="4" fill="#2a3e52"/>
 <rect x="272" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="276" y="346" width="4" height="4" fill="#2a3f53"/>
+<rect x="276" y="346" width="4" height="4" fill="#2a3e53"/>
 <rect x="280" y="346" width="4" height="4" fill="#293d51"/>
-<rect x="284" y="346" width="4" height="4" fill="#293d52"/>
-<rect x="288" y="346" width="4" height="4" fill="#2a3f53"/>
-<rect x="292" y="346" width="4" height="4" fill="#2a3e53"/>
-<rect x="296" y="346" width="4" height="4" fill="#2b3f54"/>
-<rect x="300" y="346" width="4" height="4" fill="#2a3e52"/>
-<rect x="304" y="346" width="4" height="4" fill="#2a3f53"/>
+<rect x="284" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="288" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="292" y="346" width="4" height="4" fill="#2b3f54"/>
+<rect x="296" y="346" width="4" height="4" fill="#2a3e53"/>
+<rect x="300" y="346" width="4" height="4" fill="#2a3f53"/>
+<rect x="304" y="346" width="4" height="4" fill="#2a3e53"/>
 <rect x="308" y="346" width="4" height="4" fill="#293e52"/>
-<rect x="312" y="346" width="4" height="4" fill="#293d52"/>
-<rect x="316" y="346" width="4" height="4" fill="#2b4055"/>
-<rect x="320" y="346" width="4" height="4" fill="#2c4055"/>
-<rect x="324" y="346" width="4" height="4" fill="#2b4054"/>
-<rect x="328" y="346" width="4" height="4" fill="#2d4358"/>
-<rect x="332" y="346" width="4" height="4" fill="#2e4358"/>
-<rect x="336" y="346" width="4" height="4" fill="#2a3e53"/>
-<rect x="340" y="346" width="4" height="4" fill="#30455b"/>
-<rect x="344" y="346" width="4" height="4" fill="#32485e"/>
+<rect x="312" y="346" width="4" height="4" fill="#2b3f54"/>
+<rect x="316" y="346" width="4" height="4" fill="#2c4055"/>
+<rect x="320" y="346" width="4" height="4" fill="#293d52"/>
+<rect x="324" y="346" width="4" height="4" fill="#2c4156"/>
+<rect x="328" y="346" width="4" height="4" fill="#2e4359"/>
+<rect x="332" y="346" width="4" height="4" fill="#2c4156"/>
+<rect x="336" y="346" width="4" height="4" fill="#293e52"/>
+<rect x="340" y="346" width="4" height="4" fill="#344a60"/>
+<rect x="344" y="346" width="4" height="4" fill="#2d4257"/>
 <rect x="348" y="346" width="4" height="4" fill="#2a3f54"/>
-<rect x="352" y="346" width="4" height="4" fill="#2c4055"/>
-<rect x="356" y="346" width="4" height="4" fill="#344a61"/>
-<rect x="360" y="346" width="4" height="4" fill="#2b4055"/>
-<rect x="364" y="346" width="4" height="4" fill="#344a61"/>
-<rect x="368" y="346" width="4" height="4" fill="#3b536b"/>
+<rect x="352" y="346" width="4" height="4" fill="#374e65"/>
+<rect x="356" y="346" width="4" height="4" fill="#2c4156"/>
+<rect x="360" y="346" width="4" height="4" fill="#2d4258"/>
+<rect x="364" y="346" width="4" height="4" fill="#334a60"/>
+<rect x="368" y="346" width="4" height="4" fill="#395068"/>
 <rect x="372" y="346" width="4" height="4" fill="#30465b"/>
-<rect x="376" y="346" width="4" height="4" fill="#283c51"/>
-<rect x="380" y="346" width="4" height="4" fill="#33495f"/>
-<rect x="384" y="346" width="4" height="4" fill="#3c546c"/>
-<rect x="388" y="346" width="4" height="4" fill="#425b75"/>
-<rect x="392" y="346" width="4" height="4" fill="#4d6883"/>
-<rect x="396" y="346" width="4" height="4" fill="#445d77"/>
+<rect x="376" y="346" width="4" height="4" fill="#283c50"/>
+<rect x="380" y="346" width="4" height="4" fill="#3f5770"/>
+<rect x="384" y="346" width="4" height="4" fill="#385067"/>
+<rect x="388" y="346" width="4" height="4" fill="#587593"/>
+<rect x="392" y="346" width="4" height="4" fill="#3c546c"/>
+<rect x="396" y="346" width="4" height="4" fill="#48627d"/>
 <rect x="0" y="350" width="4" height="4" fill="#4a5a48"/>
 <rect x="4" y="350" width="4" height="4" fill="#5a6a58"/>
 <rect x="8" y="350" width="4" height="4" fill="#4a5a48"/>
@@ -387,208 +387,135 @@
 <rect x="208" y="322" width="4" height="4" fill="#3d6b35" opacity="0.85"/>
 <!-- Leaves -->
 <g>
-<animateTransform attributeName="transform" type="translate" from="152 172" to="142 346" dur="4.44s" begin="1.02s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.89s" begin="4.57s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-0" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="208 140" to="225 346" dur="3.74s" begin="4.77s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.75s" begin="7.76s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-2" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="164 148" to="141 346" dur="3.41s" begin="2.18s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.68s" begin="4.91s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-1" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="272 116" to="278 346" dur="4.43s" begin="0.59s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.89s" begin="4.13s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-0" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="156 100" to="126 346" dur="2.57s" begin="3.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.51s" begin="5.56s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="124 132" to="102 346" dur="4.33s" begin="1.46s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.87s" begin="4.92s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-3" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="188 184" to="204 346" dur="4.44s" begin="3.96s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.89s" begin="7.51s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="324 200" to="301 346" dur="4.01s" begin="0.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.8s" begin="3.91s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="276 168" to="278 346" dur="4.39s" begin="4.24s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.88s" begin="7.75s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="256 108" to="229 346" dur="3.83s" begin="0.59s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.77s" begin="3.65s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-3" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="308 164" to="301 346" dur="3.16s" begin="3.14s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.63s" begin="5.67s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-1" x="0" y="0"/>
+<animateTransform attributeName="transform" type="translate" from="348 196" to="372 346" dur="3.89s" begin="4.86s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.78s" begin="7.97s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-3" x="0" y="0"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="translate" from="212 180" to="235 346" dur="3.28s" begin="3.83s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.66s" begin="6.45s" fill="remove" repeatCount="indefinite"/>
-<use href="#leaf-0" x="0" y="0"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="translate" from="72 164" to="69 346" dur="4.36s" begin="2.35s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
-<animate attributeName="opacity" from="1" to="0" dur="0.87s" begin="5.84s" fill="remove" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" from="292 120" to="267 346" dur="3.49s" begin="2.83s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.7s" begin="5.62s" fill="remove" repeatCount="indefinite"/>
 <use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.85s" fill="freeze"/>
-<use href="#leaf-0" x="324" y="136"/>
+<animateTransform attributeName="transform" type="translate" from="260 108" to="267 346" dur="4.12s" begin="3.77s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.82s" begin="7.07s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.97s" fill="freeze"/>
-<use href="#leaf-3" x="236" y="140"/>
+<animateTransform attributeName="transform" type="translate" from="68 216" to="62 346" dur="2.63s" begin="4.13s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.53s" begin="6.23s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-0" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.48s" fill="freeze"/>
-<use href="#leaf-0" x="236" y="116"/>
+<animateTransform attributeName="transform" type="translate" from="152 88" to="152 346" dur="3.81s" begin="3.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.76s" begin="6.85s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-0" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.31s" fill="freeze"/>
-<use href="#leaf-1" x="168" y="144"/>
+<animateTransform attributeName="transform" type="translate" from="116 132" to="122 346" dur="3.48s" begin="1.59s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.7s" begin="4.37s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.7s" fill="freeze"/>
-<use href="#leaf-1" x="200" y="200"/>
+<animateTransform attributeName="transform" type="translate" from="144 136" to="171 346" dur="3.06s" begin="1.55s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>
+<animate attributeName="opacity" from="1" to="0" dur="0.61s" begin="4.0s" fill="remove" repeatCount="indefinite"/>
+<use href="#leaf-2" x="0" y="0"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.61s" fill="freeze"/>
-<use href="#leaf-1" x="264" y="92"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.2s" fill="freeze"/>
-<use href="#leaf-0" x="204" y="124"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.72s" fill="freeze"/>
+<use href="#leaf-1" x="60" y="148"/>
 </g>
 <g>
 <animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.85s" fill="freeze"/>
-<use href="#leaf-1" x="224" y="108"/>
+<use href="#leaf-1" x="80" y="152"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.09s" fill="freeze"/>
-<use href="#leaf-3" x="188" y="172"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.35s" fill="freeze"/>
+<use href="#leaf-2" x="312" y="116"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.77s" fill="freeze"/>
-<use href="#leaf-2" x="120" y="144"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.44s" fill="freeze"/>
+<use href="#leaf-2" x="172" y="104"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.26s" fill="freeze"/>
-<use href="#leaf-3" x="196" y="200"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.71s" fill="freeze"/>
+<use href="#leaf-3" x="168" y="168"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.08s" fill="freeze"/>
-<use href="#leaf-1" x="304" y="204"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.85s" fill="freeze"/>
+<use href="#leaf-3" x="196" y="208"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.07s" fill="freeze"/>
-<use href="#leaf-0" x="96" y="100"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.98s" fill="freeze"/>
+<use href="#leaf-3" x="268" y="100"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.22s" fill="freeze"/>
-<use href="#leaf-2" x="180" y="116"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.48s" fill="freeze"/>
+<use href="#leaf-1" x="232" y="128"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.97s" fill="freeze"/>
-<use href="#leaf-2" x="76" y="144"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.85s" fill="freeze"/>
+<use href="#leaf-0" x="72" y="168"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.36s" fill="freeze"/>
-<use href="#leaf-2" x="216" y="116"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.19s" fill="freeze"/>
+<use href="#leaf-1" x="276" y="108"/>
 </g>
 <g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.77s" fill="freeze"/>
-<use href="#leaf-3" x="156" y="152"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.76s" fill="freeze"/>
-<use href="#leaf-3" x="244" y="160"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.08s" fill="freeze"/>
-<use href="#leaf-3" x="128" y="140"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.47s" fill="freeze"/>
-<use href="#leaf-3" x="140" y="180"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="4.08s" fill="freeze"/>
-<use href="#leaf-1" x="48" y="176"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.15s" fill="freeze"/>
-<use href="#leaf-0" x="324" y="120"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.33s" fill="freeze"/>
-<use href="#leaf-0" x="212" y="144"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.92s" fill="freeze"/>
-<use href="#leaf-2" x="156" y="92"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.9s" fill="freeze"/>
-<use href="#leaf-0" x="260" y="144"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.53s" fill="freeze"/>
-<use href="#leaf-1" x="280" y="96"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.07s" fill="freeze"/>
-<use href="#leaf-3" x="316" y="144"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="1.19s" fill="freeze"/>
-<use href="#leaf-2" x="116" y="92"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="0.36s" fill="freeze"/>
-<use href="#leaf-2" x="140" y="96"/>
-</g>
-<g>
-<animate attributeName="opacity" from="0" to="1" dur="2s" begin="3.99s" fill="freeze"/>
-<use href="#leaf-1" x="200" y="208"/>
+<animate attributeName="opacity" from="0" to="1" dur="2s" begin="2.41s" fill="freeze"/>
+<use href="#leaf-0" x="328" y="148"/>
 </g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 33 266;-3.3 33 266;3.3 33 266;-3.3 33 266;0 33 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.2s" begin="0.0s" repeatCount="indefinite"/>
 <use href="#leaf-2" x="64" y="208"/>
 <use href="#leaf-2" x="60" y="212"/>
 <use href="#leaf-2" x="64" y="224"/>
+<use href="#leaf-1" x="48" y="176"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 99 266;-3.3 99 266;3.3 99 266;-3.3 99 266;0 99 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.5s" begin="0.25s" repeatCount="indefinite"/>
-<use href="#leaf-3" x="124" y="132"/>
 <use href="#leaf-0" x="108" y="120"/>
-<use href="#leaf-0" x="68" y="216"/>
 <use href="#leaf-2" x="124" y="160"/>
-<use href="#leaf-2" x="116" y="132"/>
 <use href="#leaf-3" x="68" y="204"/>
 <use href="#leaf-3" x="88" y="188"/>
 <use href="#leaf-2" x="96" y="156"/>
 <use href="#leaf-0" x="72" y="212"/>
 <use href="#leaf-2" x="80" y="220"/>
+<use href="#leaf-2" x="120" y="144"/>
+<use href="#leaf-0" x="96" y="100"/>
+<use href="#leaf-2" x="76" y="144"/>
+<use href="#leaf-3" x="128" y="140"/>
+<use href="#leaf-2" x="116" y="92"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 165 266;-3.3 165 266;3.3 165 266;-3.3 165 266;0 165 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.8s" begin="0.5s" repeatCount="indefinite"/>
 <use href="#leaf-0" x="172" y="160"/>
 <use href="#leaf-3" x="172" y="196"/>
+<use href="#leaf-3" x="196" y="200"/>
+<use href="#leaf-3" x="140" y="180"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 165 266;-3.3 165 266;3.3 165 266;-3.3 165 266;0 165 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3.8s" begin="0.5s" repeatCount="indefinite"/>
 <use href="#leaf-2" x="148" y="108"/>
 <use href="#leaf-3" x="140" y="132"/>
 <use href="#leaf-3" x="192" y="92"/>
-<use href="#leaf-0" x="152" y="88"/>
 <use href="#leaf-0" x="140" y="116"/>
 <use href="#leaf-1" x="168" y="148"/>
-<use href="#leaf-2" x="144" y="136"/>
 <use href="#leaf-3" x="136" y="152"/>
 <use href="#leaf-1" x="172" y="148"/>
 <use href="#leaf-2" x="160" y="160"/>
@@ -599,18 +526,23 @@
 <use href="#leaf-0" x="132" y="124"/>
 <use href="#leaf-0" x="192" y="140"/>
 <use href="#leaf-0" x="180" y="168"/>
+<use href="#leaf-1" x="168" y="144"/>
+<use href="#leaf-3" x="188" y="172"/>
+<use href="#leaf-2" x="180" y="116"/>
+<use href="#leaf-3" x="156" y="152"/>
+<use href="#leaf-2" x="156" y="92"/>
+<use href="#leaf-2" x="140" y="96"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 231 266;-3.3 231 266;3.3 231 266;-3.3 231 266;0 231 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.1s" begin="0.75s" repeatCount="indefinite"/>
 <use href="#leaf-2" x="220" y="176"/>
 <use href="#leaf-2" x="212" y="188"/>
-<use href="#leaf-1" x="216" y="168"/>
+<use href="#leaf-1" x="200" y="200"/>
+<use href="#leaf-1" x="200" y="208"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 231 266;-3.3 231 266;3.3 231 266;-3.3 231 266;0 231 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.1s" begin="0.75s" repeatCount="indefinite"/>
 <use href="#leaf-3" x="208" y="144"/>
-<use href="#leaf-3" x="256" y="108"/>
-<use href="#leaf-2" x="260" y="108"/>
 <use href="#leaf-2" x="260" y="148"/>
 <use href="#leaf-2" x="244" y="132"/>
 <use href="#leaf-3" x="232" y="148"/>
@@ -619,11 +551,17 @@
 <use href="#leaf-2" x="240" y="172"/>
 <use href="#leaf-1" x="260" y="140"/>
 <use href="#leaf-0" x="228" y="164"/>
+<use href="#leaf-3" x="236" y="140"/>
+<use href="#leaf-0" x="236" y="116"/>
+<use href="#leaf-0" x="204" y="124"/>
+<use href="#leaf-1" x="224" y="108"/>
+<use href="#leaf-2" x="216" y="116"/>
+<use href="#leaf-3" x="244" y="160"/>
+<use href="#leaf-0" x="212" y="144"/>
+<use href="#leaf-0" x="260" y="144"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 297 266;-3.3 297 266;3.3 297 266;-3.3 297 266;0 297 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.4s" begin="1.0s" repeatCount="indefinite"/>
-<use href="#leaf-2" x="324" y="200"/>
-<use href="#leaf-2" x="292" y="120"/>
 <use href="#leaf-0" x="320" y="200"/>
 <use href="#leaf-0" x="284" y="140"/>
 <use href="#leaf-1" x="264" y="140"/>
@@ -635,10 +573,15 @@
 <use href="#leaf-0" x="264" y="116"/>
 <use href="#leaf-1" x="276" y="124"/>
 <use href="#leaf-1" x="264" y="132"/>
+<use href="#leaf-0" x="324" y="136"/>
+<use href="#leaf-1" x="264" y="92"/>
+<use href="#leaf-1" x="304" y="204"/>
+<use href="#leaf-0" x="324" y="120"/>
+<use href="#leaf-1" x="280" y="96"/>
+<use href="#leaf-3" x="316" y="144"/>
 </g></g>
 <g><g>
 <animateTransform attributeName="transform" type="rotate" values="0 363 266;-3.3 363 266;3.3 363 266;-3.3 363 266;0 363 266" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4.7s" begin="1.25s" repeatCount="indefinite"/>
-<use href="#leaf-3" x="348" y="196"/>
 <use href="#leaf-0" x="340" y="236"/>
 <use href="#leaf-2" x="336" y="152"/>
 <use href="#leaf-1" x="340" y="176"/>
@@ -1247,20 +1190,19 @@
 <rect x="87" y="346" width="4" height="4" fill="#a89878"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 332 346;-2.25 332 346;2.25 332 346;-2.25 332 346;0 332 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="0.3s" repeatCount="indefinite"/>
 <ellipse cx="334" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
-<rect x="328" y="326" width="4" height="4" fill="#d32f2f"/>
-<rect x="336" y="326" width="4" height="4" fill="#d32f2f"/>
-<rect x="332" y="326" width="4" height="4" fill="#fff5e6"/>
-<rect x="324" y="330" width="4" height="4" fill="#d32f2f"/>
-<rect x="332" y="330" width="12" height="4" fill="#d32f2f"/>
-<rect x="328" y="330" width="4" height="4" fill="#fff5e6"/>
-<rect x="320" y="334" width="20" height="4" fill="#d32f2f"/>
-<rect x="344" y="334" width="4" height="4" fill="#d32f2f"/>
-<rect x="340" y="334" width="4" height="4" fill="#fff5e6"/>
-<rect x="324" y="338" width="20" height="4" fill="#c9b99a"/>
-<rect x="332" y="342" width="4" height="4" fill="#efe3cf"/>
-<rect x="332" y="346" width="4" height="4" fill="#efe3cf"/>
+<rect x="328" y="326" width="4" height="4" fill="#8a6a5a"/>
+<rect x="336" y="326" width="4" height="4" fill="#8a6a5a"/>
+<rect x="332" y="326" width="4" height="4" fill="#b8a890"/>
+<rect x="324" y="330" width="4" height="4" fill="#8a6a5a"/>
+<rect x="332" y="330" width="12" height="4" fill="#8a6a5a"/>
+<rect x="328" y="330" width="4" height="4" fill="#b8a890"/>
+<rect x="320" y="334" width="20" height="4" fill="#8a6a5a"/>
+<rect x="344" y="334" width="4" height="4" fill="#8a6a5a"/>
+<rect x="340" y="334" width="4" height="4" fill="#b8a890"/>
+<rect x="324" y="338" width="20" height="4" fill="#8a7a62"/>
+<rect x="332" y="342" width="4" height="4" fill="#a89878"/>
+<rect x="332" y="346" width="4" height="4" fill="#a89878"/>
 </g>
 <g>
 <animateTransform attributeName="transform" type="rotate" values="0 322 346;-2.25 322 346;2.25 322 346;-2.25 322 346;0 322 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="0.6s" repeatCount="indefinite"/>
@@ -1310,31 +1252,6 @@
 <rect x="44" y="334" width="12" height="4" fill="#2d5a27"/>
 </g>
 <g>
-<ellipse cx="179" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
-<rect x="169" y="310" width="4" height="4" fill="#a08f78"/>
-<rect x="185" y="310" width="4" height="4" fill="#a08f78"/>
-<rect x="177" y="310" width="4" height="4" fill="#8a7560"/>
-<rect x="173" y="314" width="4" height="4" fill="#8a7560"/>
-<rect x="181" y="314" width="4" height="4" fill="#8a7560"/>
-<rect x="177" y="314" width="4" height="4" fill="#a08f78"/>
-<rect x="169" y="318" width="4" height="4" fill="#8a7560"/>
-<rect x="185" y="318" width="4" height="4" fill="#8a7560"/>
-<rect x="173" y="318" width="4" height="4" fill="#a08f78"/>
-<rect x="181" y="318" width="4" height="4" fill="#a08f78"/>
-<rect x="177" y="318" width="4" height="4" fill="#5a4a38"/>
-<rect x="173" y="322" width="4" height="4" fill="#8a7560"/>
-<rect x="181" y="322" width="4" height="4" fill="#8a7560"/>
-<rect x="177" y="322" width="4" height="4" fill="#a08f78"/>
-<rect x="177" y="326" width="4" height="4" fill="#7a7a4a"/>
-<rect x="177" y="330" width="4" height="4" fill="#7a7a4a"/>
-<rect x="177" y="334" width="4" height="4" fill="#7a7a4a"/>
-<rect x="177" y="338" width="4" height="4" fill="#7a7a4a"/>
-<rect x="173" y="342" width="4" height="4" fill="#6b6b3f"/>
-<rect x="177" y="342" width="4" height="4" fill="#7a7a4a"/>
-<rect x="177" y="346" width="4" height="4" fill="#7a7a4a"/>
-<rect x="181" y="346" width="4" height="4" fill="#6b6b3f"/>
-</g>
-<g>
 <ellipse cx="270" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="260" y="314" width="4" height="4" fill="#a08f78"/>
 <rect x="276" y="314" width="4" height="4" fill="#a08f78"/>
@@ -1359,7 +1276,7 @@
 <rect x="264" y="346" width="4" height="4" fill="#6b6b3f"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 98 346;-2.25 98 346;2.25 98 346;-2.25 98 346;0 98 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="2.7s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 98 346;-2.25 98 346;2.25 98 346;-2.25 98 346;0 98 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="2.4s" repeatCount="indefinite"/>
 <ellipse cx="100" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="98" y="346" width="4" height="4" fill="#5a8a4a"/>
 <rect x="94" y="342" width="12" height="4" fill="#5a8a4a"/>
@@ -1367,7 +1284,7 @@
 <rect x="94" y="334" width="12" height="4" fill="#5a8a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 159 346;-2.25 159 346;2.25 159 346;-2.25 159 346;0 159 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="3.0s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 159 346;-2.25 159 346;2.25 159 346;-2.25 159 346;0 159 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="2.7s" repeatCount="indefinite"/>
 <ellipse cx="161" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="155" y="326" width="4" height="4" fill="#d32f2f"/>
 <rect x="163" y="326" width="4" height="4" fill="#d32f2f"/>
@@ -1383,7 +1300,7 @@
 <rect x="159" y="346" width="4" height="4" fill="#efe3cf"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 187 346;-2.25 187 346;2.25 187 346;-2.25 187 346;0 187 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="3.3s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 187 346;-2.25 187 346;2.25 187 346;-2.25 187 346;0 187 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="3.0s" repeatCount="indefinite"/>
 <ellipse cx="189" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="183" y="326" width="4" height="4" fill="#d32f2f"/>
 <rect x="191" y="326" width="4" height="4" fill="#d32f2f"/>
@@ -1399,7 +1316,7 @@
 <rect x="187" y="346" width="4" height="4" fill="#efe3cf"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 246 346;-2.25 246 346;2.25 246 346;-2.25 246 346;0 246 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="3.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 246 346;-2.25 246 346;2.25 246 346;-2.25 246 346;0 246 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="3.3s" repeatCount="indefinite"/>
 <ellipse cx="248" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="242" y="326" width="4" height="4" fill="#d32f2f"/>
 <rect x="250" y="326" width="4" height="4" fill="#d32f2f"/>
@@ -1415,7 +1332,7 @@
 <rect x="246" y="346" width="4" height="4" fill="#efe3cf"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 228 346;-2.25 228 346;2.25 228 346;-2.25 228 346;0 228 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="3.9s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 228 346;-2.25 228 346;2.25 228 346;-2.25 228 346;0 228 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="3.6s" repeatCount="indefinite"/>
 <ellipse cx="230" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="224" y="326" width="4" height="4" fill="#d32f2f"/>
 <rect x="232" y="326" width="4" height="4" fill="#d32f2f"/>
@@ -1431,7 +1348,7 @@
 <rect x="228" y="346" width="4" height="4" fill="#efe3cf"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 57 346;-2.25 57 346;2.25 57 346;-2.25 57 346;0 57 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="4.2s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 57 346;-2.25 57 346;2.25 57 346;-2.25 57 346;0 57 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="3.9s" repeatCount="indefinite"/>
 <ellipse cx="59" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="49" y="310" width="4" height="4" fill="#a9cdff"/>
 <rect x="65" y="310" width="4" height="4" fill="#a9cdff"/>
@@ -1457,7 +1374,7 @@
 <rect x="61" y="346" width="4" height="4" fill="#2f6b2a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 217 346;-2.25 217 346;2.25 217 346;-2.25 217 346;0 217 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="4.5s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 217 346;-2.25 217 346;2.25 217 346;-2.25 217 346;0 217 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="4.2s" repeatCount="indefinite"/>
 <ellipse cx="219" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="217" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="213" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1479,7 +1396,7 @@
 <rect x="221" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 75 346;-2.25 75 346;2.25 75 346;-2.25 75 346;0 75 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="4.8s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 75 346;-2.25 75 346;2.25 75 346;-2.25 75 346;0 75 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="4.5s" repeatCount="indefinite"/>
 <ellipse cx="77" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="75" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="71" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1501,7 +1418,7 @@
 <rect x="79" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 344 346;-2.25 344 346;2.25 344 346;-2.25 344 346;0 344 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="5.1s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 344 346;-2.25 344 346;2.25 344 346;-2.25 344 346;0 344 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="4.8s" repeatCount="indefinite"/>
 <ellipse cx="346" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="344" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="340" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1523,7 +1440,7 @@
 <rect x="348" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 147 346;-2.25 147 346;2.25 147 346;-2.25 147 346;0 147 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="5.4s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 147 346;-2.25 147 346;2.25 147 346;-2.25 147 346;0 147 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="5.1s" repeatCount="indefinite"/>
 <ellipse cx="149" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="147" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="143" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1545,14 +1462,14 @@
 <rect x="151" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 380 346;-2.25 380 346;2.25 380 346;-2.25 380 346;0 380 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="5.7s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 380 346;-2.25 380 346;2.25 380 346;-2.25 380 346;0 380 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="5.4s" repeatCount="indefinite"/>
 <ellipse cx="382" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="372" y="346" width="20" height="4" fill="#4a7c59"/>
 <rect x="372" y="342" width="20" height="4" fill="#4a7c59"/>
 <rect x="380" y="338" width="4" height="4" fill="#4a7c59"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 198 346;-2.25 198 346;2.25 198 346;-2.25 198 346;0 198 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="6.0s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 198 346;-2.25 198 346;2.25 198 346;-2.25 198 346;0 198 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="5.7s" repeatCount="indefinite"/>
 <ellipse cx="200" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="198" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="194" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1574,14 +1491,14 @@
 <rect x="194" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 313 346;-2.25 313 346;2.25 313 346;-2.25 313 346;0 313 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="6.3s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 313 346;-2.25 313 346;2.25 313 346;-2.25 313 346;0 313 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="6.0s" repeatCount="indefinite"/>
 <ellipse cx="315" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="305" y="346" width="20" height="4" fill="#4a7c59"/>
 <rect x="305" y="342" width="20" height="4" fill="#4a7c59"/>
 <rect x="313" y="338" width="4" height="4" fill="#4a7c59"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 287 346;-2.25 287 346;2.25 287 346;-2.25 287 346;0 287 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="6.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 287 346;-2.25 287 346;2.25 287 346;-2.25 287 346;0 287 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" begin="6.3s" repeatCount="indefinite"/>
 <ellipse cx="289" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="287" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="283" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1603,7 +1520,7 @@
 <rect x="283" y="346" width="4" height="4" fill="#3a7a4a"/>
 </g>
 <g>
-<animateTransform attributeName="transform" type="rotate" values="0 168 346;-2.25 168 346;2.25 168 346;-2.25 168 346;0 168 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="6.9s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="0 168 346;-2.25 168 346;2.25 168 346;-2.25 168 346;0 168 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="5s" begin="6.6s" repeatCount="indefinite"/>
 <ellipse cx="170" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
 <rect x="168" y="318" width="4" height="4" fill="#5a9a5a"/>
 <rect x="164" y="322" width="4" height="4" fill="#e8f0f8"/>
@@ -1623,6 +1540,12 @@
 <rect x="168" y="342" width="4" height="4" fill="#5a9a5a"/>
 <rect x="168" y="346" width="4" height="4" fill="#5a9a5a"/>
 <rect x="172" y="346" width="4" height="4" fill="#3a7a4a"/>
+</g>
+<g>
+<animateTransform attributeName="transform" type="rotate" values="0 257 346;-2.25 257 346;2.25 257 346;-2.25 257 346;0 257 346" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="6s" begin="6.9s" repeatCount="indefinite"/>
+<ellipse cx="259" cy="349" rx="7" ry="1.5" fill="#000000" opacity="0.25"/>
+<rect x="257" y="346" width="4" height="4" fill="#6aad5e"/>
+<rect x="257" y="342" width="4" height="4" fill="#6aad5e"/>
 </g>
 <!-- Grass (front) -->
 <g>
