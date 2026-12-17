@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 4856,
-  "last_update": "2026-12-16T21:35:37.343716+00:00",
+  "total_contributions": 4861,
+  "last_update": "2026-12-17T06:58:58.585791+00:00",
   "tree": {
     "branches": [
       {
@@ -87808,32 +87808,6 @@
     ],
     "leaves": [
       {
-        "x": 68,
-        "y": 204,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 4.48,
-        "duration": 3.33,
-        "drift": 20,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-06T21:09:32.958089+00:00",
-        "lifespan_days": 10
-      },
-      {
-        "x": 136,
-        "y": 152,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 0.29,
-        "duration": 3.97,
-        "drift": 6,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-08T19:24:30.918428+00:00",
-        "lifespan_days": 9
-      },
-      {
         "x": 160,
         "y": 160,
         "state": "attached",
@@ -87888,12 +87862,12 @@
       {
         "x": 72,
         "y": 212,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 0,
         "delay": 1.46,
         "duration": 3.24,
         "drift": 5,
-        "fell_at": null,
+        "fell_at": "2026-12-17T06:58:58.608371+00:00",
         "season": "winter",
         "attached_at": "2026-12-10T03:59:50.082029+00:00",
         "lifespan_days": 7
@@ -87927,12 +87901,12 @@
       {
         "x": 340,
         "y": 152,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 0,
         "delay": 1.46,
         "duration": 3.41,
         "drift": -12,
-        "fell_at": null,
+        "fell_at": "2026-12-17T06:58:58.608371+00:00",
         "season": "winter",
         "attached_at": "2026-12-10T23:53:43.168181+00:00",
         "lifespan_days": 6
@@ -87949,19 +87923,6 @@
         "season": "winter",
         "attached_at": "2026-12-10T23:53:43.168217+00:00",
         "lifespan_days": 8
-      },
-      {
-        "x": 344,
-        "y": 208,
-        "state": "falling",
-        "color_idx": 1,
-        "delay": 4.95,
-        "duration": 3.54,
-        "drift": -28,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-10T23:53:43.168220+00:00",
-        "lifespan_days": 9
       },
       {
         "x": 284,
@@ -88003,19 +87964,6 @@
         "lifespan_days": 6
       },
       {
-        "x": 260,
-        "y": 140,
-        "state": "falling",
-        "color_idx": 1,
-        "delay": 4.87,
-        "duration": 2.54,
-        "drift": 3,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-11T16:13:01.677250+00:00",
-        "lifespan_days": 5
-      },
-      {
         "x": 264,
         "y": 132,
         "state": "attached",
@@ -88053,19 +88001,6 @@
         "season": "winter",
         "attached_at": "2026-12-12T10:02:38.994027+00:00",
         "lifespan_days": 6
-      },
-      {
-        "x": 200,
-        "y": 200,
-        "state": "falling",
-        "color_idx": 1,
-        "delay": 2.7,
-        "duration": 3.52,
-        "drift": 18,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-12T10:02:38.994061+00:00",
-        "lifespan_days": 5
       },
       {
         "x": 264,
@@ -88122,12 +88057,12 @@
       {
         "x": 304,
         "y": 204,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 1,
         "delay": 4.08,
         "duration": 3.68,
         "drift": 8,
-        "fell_at": null,
+        "fell_at": "2026-12-17T06:58:58.608371+00:00",
         "season": "winter",
         "attached_at": "2026-12-12T10:02:38.994092+00:00",
         "lifespan_days": 5
@@ -88144,19 +88079,6 @@
         "season": "winter",
         "attached_at": "2026-12-12T10:02:38.994096+00:00",
         "lifespan_days": 5
-      },
-      {
-        "x": 76,
-        "y": 144,
-        "state": "falling",
-        "color_idx": 2,
-        "delay": 4.97,
-        "duration": 3.37,
-        "drift": 4,
-        "fell_at": "2026-12-16T21:35:37.362240+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-12T10:02:38.994103+00:00",
-        "lifespan_days": 10
       },
       {
         "x": 156,
@@ -88967,7 +88889,7 @@
       {
         "x": 272,
         "y": 164,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 2.32,
         "duration": 2.65,
@@ -88980,7 +88902,7 @@
       {
         "x": 60,
         "y": 144,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 3.84,
         "duration": 3.56,
@@ -88993,7 +88915,7 @@
       {
         "x": 204,
         "y": 116,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 1.31,
         "duration": 3.3,
@@ -89006,7 +88928,7 @@
       {
         "x": 312,
         "y": 160,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 0,
         "delay": 4.62,
         "duration": 3.94,
@@ -89019,7 +88941,7 @@
       {
         "x": 220,
         "y": 180,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 3.8,
         "duration": 3.06,
@@ -89032,7 +88954,7 @@
       {
         "x": 168,
         "y": 172,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 0.94,
         "duration": 3.1,
@@ -89045,7 +88967,7 @@
       {
         "x": 320,
         "y": 192,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 0.83,
         "duration": 3.03,
@@ -89058,7 +88980,7 @@
       {
         "x": 248,
         "y": 148,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 3.84,
         "duration": 3.48,
@@ -89071,7 +88993,7 @@
       {
         "x": 228,
         "y": 160,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 2.27,
         "duration": 3.73,
@@ -89084,7 +89006,7 @@
       {
         "x": 260,
         "y": 124,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 4.83,
         "duration": 2.58,
@@ -89097,7 +89019,7 @@
       {
         "x": 260,
         "y": 96,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 2.42,
         "duration": 4.41,
@@ -89110,7 +89032,7 @@
       {
         "x": 276,
         "y": 164,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 0.02,
         "duration": 4.25,
@@ -89123,7 +89045,7 @@
       {
         "x": 296,
         "y": 180,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 0,
         "delay": 2.63,
         "duration": 3.93,
@@ -89136,7 +89058,7 @@
       {
         "x": 60,
         "y": 224,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 3.59,
         "duration": 2.94,
@@ -89149,7 +89071,7 @@
       {
         "x": 308,
         "y": 104,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 0.1,
         "duration": 2.63,
@@ -89162,7 +89084,7 @@
       {
         "x": 144,
         "y": 184,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 2.64,
         "duration": 3.64,
@@ -89171,6 +89093,84 @@
         "season": "winter",
         "attached_at": "2026-12-16T21:35:37.362722+00:00",
         "lifespan_days": 6
+      },
+      {
+        "x": 120,
+        "y": 148,
+        "state": "regrowing",
+        "color_idx": 0,
+        "delay": 0.92,
+        "duration": 4.41,
+        "drift": -24,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608900+00:00",
+        "lifespan_days": 6
+      },
+      {
+        "x": 352,
+        "y": 196,
+        "state": "regrowing",
+        "color_idx": 3,
+        "delay": 1.83,
+        "duration": 2.68,
+        "drift": 13,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608917+00:00",
+        "lifespan_days": 10
+      },
+      {
+        "x": 80,
+        "y": 136,
+        "state": "regrowing",
+        "color_idx": 1,
+        "delay": 2.73,
+        "duration": 3.62,
+        "drift": 20,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608921+00:00",
+        "lifespan_days": 10
+      },
+      {
+        "x": 232,
+        "y": 136,
+        "state": "regrowing",
+        "color_idx": 0,
+        "delay": 2.11,
+        "duration": 3.41,
+        "drift": -2,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608925+00:00",
+        "lifespan_days": 6
+      },
+      {
+        "x": 284,
+        "y": 120,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 4.97,
+        "duration": 3.99,
+        "drift": -4,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608929+00:00",
+        "lifespan_days": 6
+      },
+      {
+        "x": 128,
+        "y": 112,
+        "state": "regrowing",
+        "color_idx": 3,
+        "delay": 1.01,
+        "duration": 4.44,
+        "drift": 21,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-17T06:58:58.608932+00:00",
+        "lifespan_days": 5
       }
     ],
     "plants": [
@@ -89393,10 +89393,10 @@
     ]
   },
   "activity": {
-    "streak": 38,
-    "recent_score": 1,
+    "streak": 39,
+    "recent_score": 4,
     "last_high_day": null,
-    "inactive_days": 1,
+    "inactive_days": 0,
     "merged_prs": 0,
     "celebrate_24h": 0
   },
@@ -89686,7 +89686,8 @@
     "2026-12-13": 125,
     "2026-12-14": 7,
     "2026-12-15": 1,
-    "2026-12-16": 1
+    "2026-12-16": 2,
+    "2026-12-17": 4
   },
   "canvas": {
     "w": 400,
