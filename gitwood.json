@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 4893,
-  "last_update": "2026-12-23T14:46:13.706915+00:00",
+  "total_contributions": 4894,
+  "last_update": "2026-12-23T23:41:03.732120+00:00",
   "tree": {
     "branches": [
       {
@@ -87808,27 +87808,14 @@
     ],
     "leaves": [
       {
-        "x": 188,
-        "y": 100,
-        "state": "falling",
-        "color_idx": 2,
-        "delay": 2.29,
-        "duration": 2.87,
-        "drift": -25,
-        "fell_at": "2026-12-23T14:46:13.732410+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-15T14:36:18.291972+00:00",
-        "lifespan_days": 8
-      },
-      {
         "x": 284,
         "y": 148,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 2,
         "delay": 0.07,
         "duration": 3.6,
         "drift": -16,
-        "fell_at": null,
+        "fell_at": "2026-12-23T23:41:03.762984+00:00",
         "season": "winter",
         "attached_at": "2026-12-15T14:36:18.291991+00:00",
         "lifespan_days": 10
@@ -87858,19 +87845,6 @@
         "season": "winter",
         "attached_at": "2026-12-16T08:54:17.566377+00:00",
         "lifespan_days": 10
-      },
-      {
-        "x": 124,
-        "y": 160,
-        "state": "falling",
-        "color_idx": 2,
-        "delay": 4.77,
-        "duration": 3.43,
-        "drift": 27,
-        "fell_at": "2026-12-23T14:46:13.732410+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T08:54:17.566392+00:00",
-        "lifespan_days": 7
       },
       {
         "x": 68,
@@ -87910,19 +87884,6 @@
         "season": "winter",
         "attached_at": "2026-12-16T08:54:17.566453+00:00",
         "lifespan_days": 10
-      },
-      {
-        "x": 120,
-        "y": 184,
-        "state": "falling",
-        "color_idx": 1,
-        "delay": 0.35,
-        "duration": 3.54,
-        "drift": 12,
-        "fell_at": "2026-12-23T14:46:13.732410+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T08:54:17.566460+00:00",
-        "lifespan_days": 7
       },
       {
         "x": 312,
@@ -88094,19 +88055,6 @@
         "lifespan_days": 8
       },
       {
-        "x": 280,
-        "y": 152,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 4.51,
-        "duration": 3.05,
-        "drift": 13,
-        "fell_at": "2026-12-23T14:46:13.732410+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-18T13:42:47.104076+00:00",
-        "lifespan_days": 5
-      },
-      {
         "x": 300,
         "y": 148,
         "state": "attached",
@@ -88122,12 +88070,12 @@
       {
         "x": 44,
         "y": 184,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 2,
         "delay": 0.76,
         "duration": 4.07,
         "drift": 15,
-        "fell_at": null,
+        "fell_at": "2026-12-23T23:41:03.762984+00:00",
         "season": "winter",
         "attached_at": "2026-12-18T22:40:42.610909+00:00",
         "lifespan_days": 6
@@ -89136,7 +89084,7 @@
       {
         "x": 64,
         "y": 184,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 3.84,
         "duration": 3.35,
@@ -89149,7 +89097,7 @@
       {
         "x": 284,
         "y": 156,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 4.19,
         "duration": 4.45,
@@ -89162,7 +89110,7 @@
       {
         "x": 292,
         "y": 108,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 0.76,
         "duration": 3.23,
@@ -89171,6 +89119,58 @@
         "season": "winter",
         "attached_at": "2026-12-23T14:46:13.733010+00:00",
         "lifespan_days": 9
+      },
+      {
+        "x": 344,
+        "y": 228,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 3.48,
+        "duration": 4.3,
+        "drift": 23,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-23T23:41:03.763840+00:00",
+        "lifespan_days": 9
+      },
+      {
+        "x": 196,
+        "y": 180,
+        "state": "regrowing",
+        "color_idx": 3,
+        "delay": 3.67,
+        "duration": 4.0,
+        "drift": -17,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-23T23:41:03.763862+00:00",
+        "lifespan_days": 5
+      },
+      {
+        "x": 252,
+        "y": 156,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 0.65,
+        "duration": 4.01,
+        "drift": 19,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-23T23:41:03.763868+00:00",
+        "lifespan_days": 8
+      },
+      {
+        "x": 80,
+        "y": 224,
+        "state": "regrowing",
+        "color_idx": 1,
+        "delay": 4.46,
+        "duration": 3.53,
+        "drift": -27,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-23T23:41:03.763873+00:00",
+        "lifespan_days": 10
       }
     ],
     "plants": [
@@ -89197,7 +89197,7 @@
         "y": 346,
         "type": "fern",
         "kind": "ground_plant",
-        "growth_stage": "mature",
+        "growth_stage": "withered",
         "born_at": "2026-11-13T20:24:12.600120+00:00",
         "size": 1
       },
@@ -89222,9 +89222,9 @@
       {
         "x": 98,
         "y": 346,
-        "type": "seedling_sapling",
+        "type": "seedling_young_tree",
         "kind": "tree_seedling",
-        "growth_stage": "sapling",
+        "growth_stage": "young_tree",
         "born_at": "2026-11-22T20:13:44.834556+00:00",
         "size": 1
       },
@@ -89262,15 +89262,6 @@
         "kind": "ground_plant",
         "growth_stage": "mature",
         "born_at": "2026-11-28T20:48:33.935907+00:00",
-        "size": 1
-      },
-      {
-        "x": 57,
-        "y": 346,
-        "type": "flower_blue",
-        "kind": "flower",
-        "growth_stage": "wilting",
-        "born_at": "2026-11-29T21:12:45.631950+00:00",
         "size": 1
       },
       {
@@ -89389,14 +89380,23 @@
         "growth_stage": "growing",
         "born_at": "2026-12-18T22:40:42.611052+00:00",
         "size": 1
+      },
+      {
+        "x": 111,
+        "y": 346,
+        "type": "fern",
+        "kind": "ground_plant",
+        "growth_stage": "sprout",
+        "born_at": "2026-12-23T23:41:03.764000+00:00",
+        "size": 1
       }
     ]
   },
   "activity": {
     "streak": 45,
-    "recent_score": 7,
+    "recent_score": 8,
     "last_high_day": null,
-    "inactive_days": 0,
+    "inactive_days": 1,
     "merged_prs": 0,
     "celebrate_24h": 0
   },
@@ -89693,7 +89693,7 @@
     "2026-12-20": 3,
     "2026-12-21": 2,
     "2026-12-22": 3,
-    "2026-12-23": 7
+    "2026-12-23": 8
   },
   "canvas": {
     "w": 400,
