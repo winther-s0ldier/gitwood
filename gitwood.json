@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 4919,
-  "last_update": "2026-12-25T07:30:34.224922+00:00",
+  "total_contributions": 4981,
+  "last_update": "2026-12-25T19:14:36.547120+00:00",
   "tree": {
     "branches": [
       {
@@ -87808,19 +87808,6 @@
     ],
     "leaves": [
       {
-        "x": 360,
-        "y": 216,
-        "state": "falling",
-        "color_idx": 2,
-        "delay": 2.95,
-        "duration": 3.11,
-        "drift": -7,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T08:54:17.566377+00:00",
-        "lifespan_days": 10
-      },
-      {
         "x": 200,
         "y": 108,
         "state": "attached",
@@ -87847,81 +87834,16 @@
         "lifespan_days": 9
       },
       {
-        "x": 248,
-        "y": 148,
-        "state": "falling",
-        "color_idx": 1,
-        "delay": 3.84,
-        "duration": 3.48,
-        "drift": -25,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T21:35:37.362702+00:00",
-        "lifespan_days": 9
-      },
-      {
-        "x": 260,
-        "y": 96,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 2.42,
-        "duration": 4.41,
-        "drift": 3,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T21:35:37.362711+00:00",
-        "lifespan_days": 10
-      },
-      {
-        "x": 276,
-        "y": 164,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 0.02,
-        "duration": 4.25,
-        "drift": 24,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T21:35:37.362713+00:00",
-        "lifespan_days": 8
-      },
-      {
-        "x": 60,
-        "y": 224,
-        "state": "falling",
-        "color_idx": 2,
-        "delay": 3.59,
-        "duration": 2.94,
-        "drift": 15,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-16T21:35:37.362718+00:00",
-        "lifespan_days": 8
-      },
-      {
         "x": 180,
         "y": 116,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 0,
         "delay": 1.66,
         "duration": 3.49,
         "drift": 8,
-        "fell_at": null,
+        "fell_at": "2026-12-25T19:14:36.573426+00:00",
         "season": "winter",
         "attached_at": "2026-12-17T22:41:56.648546+00:00",
-        "lifespan_days": 8
-      },
-      {
-        "x": 184,
-        "y": 96,
-        "state": "falling",
-        "color_idx": 3,
-        "delay": 1.6,
-        "duration": 3.89,
-        "drift": 9,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-17T22:41:56.648560+00:00",
         "lifespan_days": 8
       },
       {
@@ -87962,19 +87884,6 @@
         "season": "winter",
         "attached_at": "2026-12-18T22:40:42.610919+00:00",
         "lifespan_days": 10
-      },
-      {
-        "x": 72,
-        "y": 164,
-        "state": "falling",
-        "color_idx": 0,
-        "delay": 1.65,
-        "duration": 2.84,
-        "drift": 9,
-        "fell_at": "2026-12-25T07:30:34.247460+00:00",
-        "season": "winter",
-        "attached_at": "2026-12-18T22:40:42.610923+00:00",
-        "lifespan_days": 6
       },
       {
         "x": 148,
@@ -88057,12 +87966,12 @@
       {
         "x": 176,
         "y": 72,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 3,
         "delay": 1.14,
         "duration": 4.29,
         "drift": 2,
-        "fell_at": null,
+        "fell_at": "2026-12-25T19:14:36.573426+00:00",
         "season": "winter",
         "attached_at": "2026-12-20T05:58:54.526220+00:00",
         "lifespan_days": 6
@@ -89123,7 +89032,7 @@
       {
         "x": 100,
         "y": 136,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 0,
         "delay": 2.43,
         "duration": 4.04,
@@ -89136,7 +89045,7 @@
       {
         "x": 260,
         "y": 196,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 3.13,
         "duration": 4.11,
@@ -89149,7 +89058,7 @@
       {
         "x": 212,
         "y": 152,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 0,
         "delay": 0.7,
         "duration": 4.37,
@@ -89162,7 +89071,7 @@
       {
         "x": 336,
         "y": 232,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 2.67,
         "duration": 2.7,
@@ -89171,6 +89080,97 @@
         "season": "winter",
         "attached_at": "2026-12-25T07:30:34.248013+00:00",
         "lifespan_days": 10
+      },
+      {
+        "x": 316,
+        "y": 140,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 2.44,
+        "duration": 3.63,
+        "drift": -14,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.573988+00:00",
+        "lifespan_days": 7
+      },
+      {
+        "x": 140,
+        "y": 108,
+        "state": "regrowing",
+        "color_idx": 0,
+        "delay": 3.69,
+        "duration": 2.82,
+        "drift": -13,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574006+00:00",
+        "lifespan_days": 5
+      },
+      {
+        "x": 356,
+        "y": 188,
+        "state": "regrowing",
+        "color_idx": 1,
+        "delay": 1.59,
+        "duration": 4.09,
+        "drift": -15,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574012+00:00",
+        "lifespan_days": 6
+      },
+      {
+        "x": 140,
+        "y": 88,
+        "state": "regrowing",
+        "color_idx": 0,
+        "delay": 4.79,
+        "duration": 3.38,
+        "drift": 4,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574016+00:00",
+        "lifespan_days": 9
+      },
+      {
+        "x": 292,
+        "y": 140,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 4.14,
+        "duration": 4.42,
+        "drift": 3,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574020+00:00",
+        "lifespan_days": 5
+      },
+      {
+        "x": 248,
+        "y": 148,
+        "state": "regrowing",
+        "color_idx": 0,
+        "delay": 4.2,
+        "duration": 3.5,
+        "drift": 28,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574025+00:00",
+        "lifespan_days": 10
+      },
+      {
+        "x": 84,
+        "y": 152,
+        "state": "regrowing",
+        "color_idx": 2,
+        "delay": 4.32,
+        "duration": 3.63,
+        "drift": 21,
+        "fell_at": null,
+        "season": "winter",
+        "attached_at": "2026-12-25T19:14:36.574029+00:00",
+        "lifespan_days": 5
       }
     ],
     "plants": [
@@ -89394,9 +89394,9 @@
   },
   "activity": {
     "streak": 47,
-    "recent_score": 9,
+    "recent_score": 71,
     "last_high_day": null,
-    "inactive_days": 0,
+    "inactive_days": 1,
     "merged_prs": 0,
     "celebrate_24h": 0
   },
@@ -89695,7 +89695,7 @@
     "2026-12-22": 3,
     "2026-12-23": 9,
     "2026-12-24": 15,
-    "2026-12-25": 9
+    "2026-12-25": 71
   },
   "canvas": {
     "w": 400,
