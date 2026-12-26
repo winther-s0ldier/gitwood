@@ -27,28 +27,34 @@ _load_dotenv()
 PIXEL_SIZE = 4
 MAX_LEAVES = 420
 MAX_PLANTS = 24
-GRASS_ROWS = 2
+PLANT_SPACING = 16
 TZ = ZoneInfo('Asia/Kolkata')
 STATE_FILE = 'gitwood.json'
 SVG_FILE = 'gitwood.svg'
 
-def compute_canvas_size(total: int, num_plants: int) -> dict:
-    base_h = 300
-    if total > 2000:
-        base_h += 40
-    elif total > 500:
-        base_h += 20
-    if num_plants > 10:
-        base_h += 30
-    elif num_plants > 5:
-        base_h += 15
-    height = min(base_h, 450)
-    width = 400
+def compute_canvas_size(total: int) -> dict:
+    """Heights are multiples of PIXEL_SIZE so leaves stay on the branch grid when the canvas grows."""
+    width, height = 400, 372 if total > 2000 else 344 if total > 500 else 320
     grass_y = height - 24
-    trunk_base_y = grass_y - 4
-    return {'w': width, 'h': height, 'trunk_base_x': width // 2, 'trunk_base_y': trunk_base_y, 'grass_y': grass_y}
-COLORS = {'fruit': '#cc3333', 'fruit_ripe': '#ff6633', 'sun': '#f5d060', 'moon': '#d4cfb0'}
-TIME_PALETTES = {'dawn': {'sky': '#1a1035', 'trunk': '#7a4a2a', 'branch_mid': '#5a3418', 'branch_tip': '#4a2d15', 'root': '#5a3418', 'grass_dark': '#3a5a30', 'grass_light': '#5a7e50', 'star': '#ffffff'}, 'day': {'sky': '#87CEEB', 'trunk': '#8B4513', 'branch_mid': '#6B3410', 'branch_tip': '#5a2d0c', 'root': '#6B3410', 'grass_dark': '#2d8a27', 'grass_light': '#4a9c59', 'star': '#ffffff'}, 'dusk': {'sky': '#2d1b4e', 'trunk': '#6a3a1a', 'branch_mid': '#5a2e10', 'branch_tip': '#4a250a', 'root': '#5a2e10', 'grass_dark': '#4a5a30', 'grass_light': '#6a7a40', 'star': '#ffffff'}, 'night': {'sky': '#0d1117', 'trunk': '#5a3010', 'branch_mid': '#4a2a0e', 'branch_tip': '#3a200a', 'root': '#4a2a0e', 'grass_dark': '#1d3a17', 'grass_light': '#2a4c39', 'star': '#ffffff'}}
+    return {'w': width, 'h': height, 'trunk_base_x': width // 2, 'trunk_base_y': grass_y - 4, 'grass_y': grass_y}
+SKY_STOPS = {
+    'dawn': ['#4a5a9a', '#b07aa8', '#f2a58e', '#ffd9a0'],
+    'day': ['#5fb0e6', '#87ceeb', '#d3effa'],
+    'dusk': ['#2d1b4e', '#7a3563', '#d9604f', '#f7a552'],
+    'night': ['#070b18', '#0f1730', '#22305a'],
+}
+SUN_ROWS = ['...yyy...', '..yyyyy..', '.yyYYYyy.', 'yyYYYYYyy', 'yyYYYYYyy', 'yyYYYYYyy', '.yyYYYyy.', '..yyyyy..', '...yyy...']
+SUN_PALETTES = {'day': {'y': '#f5d060', 'Y': '#fff0a8'}, 'dawn': {'y': '#ffc27a', 'Y': '#fff0c8'}, 'dusk': {'y': '#ff8a3c', 'Y': '#ffd27a'}}
+MOON_ROWS = ['..mmm..', '.mMM...', 'mMM....', 'mMM....', 'mMM....', '.mMM..m', '..mmmm.']
+MOON_PALETTE = {'m': '#cfc9a8', 'M': '#fff8dc'}
+CLOUD_ROWS = ['....WWWW.....', '..WWWWWWWW...', '.WWWWWWWWWWW.', 'WWWWWWWWWWWWW', '.sssssssssss.']
+WINTER_MAX_DEPTH = 6
+TIME_PALETTES = {
+    'dawn': {'trunk': '#7a4a2a', 'branch_mid': '#5a3418', 'branch_tip': '#4a2d15', 'root': '#5a3418'},
+    'day': {'trunk': '#8B4513', 'branch_mid': '#6B3410', 'branch_tip': '#5a2d0c', 'root': '#6B3410'},
+    'dusk': {'trunk': '#6a3a1a', 'branch_mid': '#5a2e10', 'branch_tip': '#4a250a', 'root': '#5a2e10'},
+    'night': {'trunk': '#5a3010', 'branch_mid': '#4a2a0e', 'branch_tip': '#3a200a', 'root': '#4a2a0e'},
+}
 SEASON_LEAF_COLORS = {'spring': ['#6aad5e', '#8bc34a', '#a5d6a7', '#c8e6c9'], 'summer': ['#2d5a27', '#4a7c59', '#6aad5e', '#8bc34a'], 'autumn': ['#c84b11', '#d4620a', '#e8941a', '#f0c040'], 'winter': ['#7a6652', '#8d7b6a', '#5a7a65', '#4a7c59']}
 GRASS_SEASON_COLORS = {'spring': ('#3a7a30', '#5a9e50'), 'summer': ('#2d5a27', '#4a7c59'), 'autumn': ('#6b7a30', '#8a9a40'), 'winter': ('#4a5a48', '#5a6a58')}
 EVENT_WEIGHTS = {'PushEvent': 2, 'PullRequestEvent': 5, 'IssuesEvent': 3, 'CreateEvent': 2, 'WatchEvent': 1, 'ForkEvent': 1, 'ReleaseEvent': 4, 'PullRequestReviewEvent': 3, 'IssueCommentEvent': 1, 'CommitCommentEvent': 1}
@@ -81,8 +87,6 @@ def get_time_of_day(tz=None) -> str:
         return 'dusk'
     return 'night'
 
-def is_nighttime(tz=None) -> bool:
-    return get_time_of_day(tz) == 'night'
 
 def fruit_count(total: int) -> int:
     return sum((1 for m in FRUIT_MILESTONES if total >= m))
@@ -109,9 +113,10 @@ def fetch_graphql(username: str, token: str, state: dict) -> dict:
     print(f'[gitwood] Account created {created_year}, scanning {created_year}–{current_year}...')
     total = 0
     all_days = {}
+    # last year is always refetched: its days carry the streak and heatmap across New Year
     for year in range(created_year, current_year + 1):
         year_str = str(year)
-        if year < current_year and year_str in yearly_cache:
+        if year < current_year - 1 and year_str in yearly_cache:
             year_total = yearly_cache[year_str]
             print(f'[gitwood]   {year}: {year_total} contributions (cached)')
             total += year_total
@@ -155,14 +160,8 @@ def compute_activity_score(events: list) -> dict:
     scores = defaultdict(int)
     cutoff = datetime.now(timezone.utc) - timedelta(days=30)
     for event in events:
-        created = event.get('created_at', '')
-        if not created:
-            continue
-        try:
-            dt = datetime.fromisoformat(created.replace('Z', '+00:00'))
-        except ValueError:
-            continue
-        if dt < cutoff:
+        dt = _parse_utc(event.get('created_at'))
+        if dt is None or dt < cutoff:
             continue
         date_str = day_key(dt.astimezone(TZ))
         weight = EVENT_WEIGHTS.get(event.get('type', ''), 0)
@@ -179,9 +178,8 @@ def summarize_events(events: list) -> dict:
     merged_30d = 0
     celebrate_24h = 0
     for event in events:
-        try:
-            dt = datetime.fromisoformat(event.get('created_at', '').replace('Z', '+00:00'))
-        except ValueError:
+        dt = _parse_utc(event.get('created_at'))
+        if dt is None:
             continue
         payload = event.get('payload', {})
         kind = event.get('type')
@@ -270,7 +268,7 @@ def fetch_stars(username: str, token: str) -> int:
     return sum((n['stargazerCount'] + n['forkCount'] for n in nodes))
 
 def empty_state(username: str='') -> dict:
-    return {'username': username, 'version': 2, 'total_contributions': 0, 'last_update': datetime.now(timezone.utc).isoformat(), 'timezone': str(TZ), 'yearly_cache': {}, 'contribution_days': {}, 'languages': {}, 'stars': 0, 'tree': {'branches': [], 'leaves': [], 'plants': []}, 'activity': {'streak': 0, 'recent_score': 0, 'last_high_day': None, 'inactive_days': 0, 'merged_prs': 0, 'celebrate_24h': 0}}
+    return {'username': username, 'version': 2, 'total_contributions': 0, 'last_update': datetime.now(timezone.utc).isoformat(), 'timezone': str(TZ), 'yearly_cache': {}, 'contribution_days': {}, 'languages': {}, 'stars': 0, 'tree': {'leaves': [], 'plants': []}, 'activity': {'streak': 0, 'recent_score': 0, 'last_high_day': None, 'inactive_days': 0, 'merged_prs': 0, 'celebrate_24h': 0}}
 
 def load_state(path: str=STATE_FILE) -> dict:
     if not os.path.exists(path):
@@ -300,6 +298,7 @@ def load_state(path: str=STATE_FILE) -> dict:
                 # pre-lifecycle plants: stagger ages so they do not all die on the same day
                 plant['born_at'] = (now - timedelta(days=random.randint(0, 35))).isoformat()
         state['version'] = 2
+        state['tree'].pop('branches', None)  # rebuilt from the seed every run
         return state
     except (json.JSONDecodeError, KeyError):
         return empty_state()
@@ -341,7 +340,8 @@ def compute_scale_params(total: int) -> dict:
     return {'max_depth': MAX_TREE_DEPTH, 'initial_length': initial_length, 'trunk_thickness': trunk_thickness, 'branch_thickness': branch_thickness, 'leaf_scale': leaf_scale}
 
 def snap(value: float) -> int:
-    return int(round(value / PIXEL_SIZE) * PIXEL_SIZE)
+    # floor, not round(): half-to-even rounding would snap differently after the canvas height changes
+    return math.floor(value / PIXEL_SIZE + 0.5) * PIXEL_SIZE
 
 def rasterize_segment(x1, y1, x2, y2, depth, angle, canvas) -> list:
     x1s, y1s = (snap(x1), snap(y1))
@@ -395,11 +395,23 @@ def generate_branches(x, y, angle, length, depth, total, branches, seed, path, c
         twig = int(node_rand(seed, path + 'y') * 36) - 18
         generate_branches(x2, y2, angle + twig, length * 0.62, depth + 1, total, branches, seed, path + 'M', canvas)
 
-def build_branches(total: int, canvas: dict, seed: int=0) -> list:
+def branch_layer(depth: int) -> str:
+    return 'trunk' if depth <= 1 else 'mid' if depth <= 4 else 'tip'
+
+def build_branches(total: int, canvas: dict, seed: int=0, season: str='summer') -> list:
     params = compute_scale_params(total)
     branches = []
     generate_branches(float(canvas['trunk_base_x']), float(canvas['trunk_base_y']), 90.0, float(params['initial_length']), 0, total, branches, seed, 'T', canvas)
-    return branches
+    if season == 'winter':
+        # bare trees: without foliage the finest twigs merge into one solid blob
+        branches = [b for b in branches if b['depth'] <= WINTER_MAX_DEPTH]
+    # overlapping branches hit the same cell many times; only the last one drawn per layer is visible
+    visible = {}
+    for b in branches:
+        key = (branch_layer(b['depth']), b['x'], b['y'])
+        visible.pop(key, None)
+        visible[key] = b
+    return list(visible.values())
 
 def collect_leaf_anchors(branches: list) -> list:
     if not branches:
@@ -427,6 +439,17 @@ def make_leaf(x: int, y: int, state: str, rng: random.Random, season: str='summe
         lifespan = rng.randint(14, 28)
     return {'x': x, 'y': y, 'state': state, 'color_idx': rng.randint(0, 3), 'delay': round(rng.uniform(0.0, 5.0), 2), 'duration': round(rng.uniform(2.5, 4.5), 2), 'drift': rng.randint(-30, 30), 'fell_at': None, 'season': season, 'attached_at': now.isoformat(), 'lifespan_days': lifespan}
 
+def _parse_utc(value: str):
+    """ISO timestamp as an aware datetime, or None when missing or malformed."""
+    try:
+        dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except (AttributeError, ValueError):
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+def _falling(leaf: dict, now) -> dict:
+    return dict(leaf, state='falling', fell_at=now.isoformat())
+
 def evolve_leaves(existing, anchors, today_score, total, rng, season='summer', vitality=1.0):
     anchor_set = set(anchors)
     now = datetime.now(timezone.utc)
@@ -434,81 +457,59 @@ def evolve_leaves(existing, anchors, today_score, total, rng, season='summer', v
     completed_falling = []
     updated = []
     for leaf in existing:
-        pos = (leaf['x'], leaf['y'])
-        if pos not in anchor_set and leaf['state'] == 'attached':
-            continue
         if leaf['state'] == 'falling':
-            fell_at = leaf.get('fell_at')
-            if fell_at:
-                try:
-                    fell_dt = datetime.fromisoformat(fell_at)
-                    if fell_dt.tzinfo is None:
-                        fell_dt = fell_dt.replace(tzinfo=timezone.utc)
-                    if (now - fell_dt).total_seconds() > 3 * leaf['duration']:
-                        completed_falling.append(leaf)
-                        continue
-                except ValueError:
-                    pass
-        if leaf['state'] == 'attached':
-            attached_at = leaf.get('attached_at')
-            if attached_at:
-                try:
-                    att_dt = datetime.fromisoformat(attached_at)
-                    if att_dt.tzinfo is None:
-                        att_dt = att_dt.replace(tzinfo=timezone.utc)
-                    age_days = (now - att_dt).total_seconds() / 86400
-                    lifespan = leaf.get('lifespan_days', 21)
-                    if age_days >= lifespan:
-                        leaf = dict(leaf)
-                        leaf['state'] = 'falling'
-                        leaf['fell_at'] = now.isoformat()
-                        updated.append(leaf)
-                        continue
-                    elif age_days >= lifespan * 0.8:
-                        if rng.random() < 0.15:
-                            leaf = dict(leaf)
-                            leaf['state'] = 'falling'
-                            leaf['fell_at'] = now.isoformat()
-                            updated.append(leaf)
-                            continue
-                except ValueError:
-                    pass
-            fall_chance = 0.08 if season == 'autumn' else 0.15 if season == 'winter' else 0.05
-            if today_score == 0 and rng.random() < fall_chance:
-                leaf = dict(leaf)
-                leaf['state'] = 'falling'
-                leaf['fell_at'] = now.isoformat()
-            elif today_score < 3 and rng.random() < 0.02:
-                leaf = dict(leaf)
-                leaf['state'] = 'falling'
-                leaf['fell_at'] = now.isoformat()
-        if leaf['state'] == 'regrowing':
-            leaf = dict(leaf)
-            leaf['state'] = 'attached'
+            fell = _parse_utc(leaf.get('fell_at'))
+            if fell and (now - fell).total_seconds() > 3 * leaf['duration']:
+                completed_falling.append(leaf)
+                continue
+        elif leaf['state'] == 'attached':
+            if (leaf['x'], leaf['y']) not in anchor_set:
+                continue
+            attached = _parse_utc(leaf.get('attached_at'))
+            age_days = (now - attached).total_seconds() / 86400 if attached else 0
+            lifespan = leaf.get('lifespan_days', 21)
+            idle_chance = {'autumn': 0.08, 'winter': 0.15}.get(season, 0.05)
+            if (age_days >= lifespan
+                    or (age_days >= lifespan * 0.8 and rng.random() < 0.15)
+                    or (today_score == 0 and rng.random() < idle_chance)
+                    or (today_score < 3 and rng.random() < 0.02)):
+                leaf = _falling(leaf, now)
+        elif leaf['state'] == 'regrowing':
+            leaf = dict(leaf, state='attached')
         updated.append(leaf)
     excess = len([l for l in updated if l['state'] != 'falling']) - target
     for i, leaf in enumerate(updated):
         if excess <= 0:
             break
         if leaf['state'] == 'attached' and rng.random() < 0.3:
-            updated[i] = dict(leaf, state='falling', fell_at=now.isoformat())
+            updated[i] = _falling(leaf, now)
             excess -= 1
     occupied = {(l['x'], l['y']) for l in updated}
     free_anchors = [a for a in anchors if a not in occupied]
     rng.shuffle(free_anchors)
-    deficit = target - len(updated)
-    for i in range(min(deficit, len(free_anchors))):
-        ax, ay = free_anchors[i]
+    for ax, ay in free_anchors[:max(0, target - len(updated))]:
         updated.append(make_leaf(ax, ay, 'regrowing', rng, season))
-    if len(updated) > MAX_LEAVES:
-        updated = updated[:MAX_LEAVES]
-    return (updated, completed_falling)
-PLANT_KINDS = {'ground_plant': ['sprout', 'fern', 'mushroom', 'shrub', 'snowdrop'], 'flower': ['flower_purple', 'flower_pink', 'flower_blue', 'flower_lavender', 'flower_orange', 'flower_yellow'], 'tree_seedling': ['seedling']}
+    return (updated[:MAX_LEAVES], completed_falling)
 GROWTH_STAGES = {'ground_plant': ['sprout', 'growing', 'mature', 'withered'], 'flower': ['bud', 'blooming', 'full_bloom', 'wilting'], 'tree_seedling': ['seed', 'sprout', 'sapling', 'young_tree']}
 STAGE_DURATIONS = {'ground_plant': {'sprout': 3, 'growing': 7, 'mature': 30, 'withered': 6}, 'flower': {'bud': 2, 'blooming': 5, 'full_bloom': 14, 'wilting': 3}, 'tree_seedling': {'seed': 3, 'sprout': 7, 'sapling': 21, 'young_tree': 999}}
-LEAF_SPAWN_CHANCES = {'flower': 0.12, 'ground_plant': 0.05, 'tree_seedling': 0.02}
-PLANT_PIXEL_SHAPES = {'snowdrop': [(0, 0), (0, -4), (-4, -8), (0, -8), (4, -8), (0, -12)], 'sprout': [(0, 0), (0, -4), (0, -8), (-4, -8), (4, -8)], 'flower_purple': [(0, 0), (0, -4), (0, -8), (-4, -12), (0, -12), (4, -12), (0, -16), (-4, -8), (4, -8)], 'flower_pink': [(0, 0), (0, -4), (0, -8), (-4, -12), (0, -12), (4, -12), (-8, -8), (8, -8), (0, -16)], 'flower_blue': [(0, 0), (0, -4), (-4, -8), (0, -8), (4, -8), (0, -12)], 'flower_lavender': [(0, 0), (0, -4), (0, -8), (-4, -12), (0, -12), (4, -12), (-4, -16), (0, -16), (4, -16)], 'flower_yellow': [(0, 0), (0, -4), (0, -8), (-4, -8), (4, -8), (-4, -12), (0, -12), (4, -12)], 'flower_orange': [(0, 0), (0, -4), (0, -8), (-4, -12), (0, -12), (4, -12), (-4, -8), (4, -8), (0, -16)], 'shrub': [(-8, 0), (-4, 0), (0, 0), (4, 0), (8, 0), (-4, -4), (0, -4), (4, -4), (0, -8), (-8, -4), (8, -4)], 'mushroom': [(-4, -8), (0, -8), (4, -8), (-8, -4), (-4, -4), (0, -4), (4, -4), (8, -4), (-4, 0), (4, 0), (0, 4)], 'fern': [(0, 0), (0, -4), (0, -8), (0, -12), (-4, -4), (-8, -8), (4, -4), (8, -8), (4, -12), (-4, -12)], 'seedling_seed': [(0, 0)], 'seedling_sprout': [(0, 0), (0, -4), (-4, -4), (4, -4)], 'seedling_sapling': [(0, 0), (0, -4), (0, -8), (0, -12), (-4, -8), (4, -8), (-4, -4), (4, -4), (-4, -12), (4, -12)], 'seedling_young_tree': [(0, 4), (0, 0), (0, -4), (0, -8), (0, -12), (0, -16), (-4, -8), (4, -8), (-8, -8), (8, -8), (-4, -12), (4, -12), (-8, -12), (8, -12), (-4, -16), (4, -16), (0, -20), (-4, -20), (4, -20)]}
-PLANT_COLORS = {'snowdrop': '#e8f0f8', 'sprout': '#6aad5e', 'shrub': '#4a7c59', 'mushroom': '#cc7755', 'fern': '#2d5a27', 'flower_purple': '#9b59b6', 'flower_pink': '#e91e8c', 'flower_blue': '#3498db', 'flower_lavender': '#b39ddb', 'flower_yellow': '#f1c40f', 'flower_orange': '#ff9966', 'seedling_seed': '#8B4513', 'seedling_sprout': '#6aad5e', 'seedling_sapling': '#5a8a4a', 'seedling_young_tree': '#4a7c39'}
+PLANT_PIXEL_SHAPES = {
+    'sprout': [(0, 0), (0, -4), (0, -8), (-4, -8), (4, -8)],
+    'shrub': [(-8, 0), (-4, 0), (0, 0), (4, 0), (8, 0), (-4, -4), (0, -4), (4, -4), (0, -8), (-8, -4), (8, -4)],
+    'fern': [(0, 0), (0, -4), (0, -8), (0, -12), (-4, -4), (-8, -8), (4, -4), (8, -8), (4, -12), (-4, -12)],
+    'seedling_seed': [(0, 0)],
+    'seedling_sprout': [(0, 0), (0, -4), (-4, -4), (4, -4)],
+    'seedling_sapling': [(0, 0), (0, -4), (0, -8), (0, -12), (-4, -8), (4, -8), (-4, -4), (4, -4), (-4, -12), (4, -12)],
+    'seedling_young_tree': [(0, 4), (0, 0), (0, -4), (0, -8), (0, -12), (0, -16), (-4, -8), (4, -8), (-8, -8), (8, -8), (-4, -12), (4, -12), (-8, -12), (8, -12), (-4, -16), (4, -16), (0, -20), (-4, -20), (4, -20)],
+}
+PLANT_COLORS = {
+    'sprout': '#6aad5e',
+    'shrub': '#4a7c59',
+    'fern': '#2d5a27',
+    'seedling_seed': '#8B4513',
+    'seedling_sprout': '#6aad5e',
+    'seedling_sapling': '#5a8a4a',
+    'seedling_young_tree': '#4a7c39',
+}
 
 LANG_FLOWERS = {'Python': 'flower_blue', 'JavaScript': 'flower_yellow', 'TypeScript': 'flower_lavender', 'Dart': 'flower_pink', 'Jupyter Notebook': 'flower_orange'}
 SEASON_PLANTS = {'spring': [('flower', 0.6), ('sprout', 0.2), ('fern', 0.2)], 'summer': [('flower', 0.4), ('shrub', 0.25), ('fern', 0.2), ('sprout', 0.15)], 'autumn': [('mushroom', 0.28), ('flower', 0.32), ('fern', 0.2), ('shrub', 0.2)], 'winter': [('snowdrop', 0.45), ('shrub', 0.3), ('fern', 0.25)]}
@@ -516,7 +517,7 @@ SEASON_PLANTS = {'spring': [('flower', 0.6), ('sprout', 0.2), ('fern', 0.2)], 's
 def flower_for_language(rng, langs) -> str:
     """Flower colour follows the languages committed in the last 30 days; unknown languages get purple."""
     if not langs:
-        return rng.choice(PLANT_KINDS['flower'])
+        return rng.choice(list(FLOWER_PALETTES))
     names = list(langs)
     pick = rng.choices(names, [max(1, langs[n]) for n in names])[0]
     return LANG_FLOWERS.get(pick, 'flower_purple')
@@ -533,17 +534,17 @@ def make_plant(x: int, ptype: str, kind: str, canvas: dict, born_at=None) -> dic
     return {'x': x, 'y': canvas['grass_y'], 'type': ptype, 'kind': kind, 'growth_stage': GROWTH_STAGES[kind][0], 'born_at': born, 'size': 1}
 
 def free_x(plants: list, canvas: dict, rng, x=None):
-    """A grass x position at least 9px from every plant, clustered around the meadow patches; None when full."""
+    """A grass x position at least PLANT_SPACING px from every plant, clustered around the meadow patches; None when full."""
     patches = canvas.get('patches') or []
     for _ in range(40):
         if x is not None:
             cx = x
-        elif patches and rng.random() < 0.85:
+        elif patches and rng.random() < 0.6:
             cx = int(rng.gauss(rng.choice(patches), 18))
         else:
             cx = rng.randint(20, canvas['w'] - 20)
         cx = max(20, min(canvas['w'] - 20, cx))
-        if all((abs(cx - p['x']) >= 9 for p in plants)):
+        if all((abs(cx - p['x']) >= PLANT_SPACING for p in plants)):
             return cx
         x = None
     return None
@@ -584,46 +585,41 @@ def maybe_spawn_from_leaf(leaf, plants, rng, canvas, season='summer', langs=None
         return None
     return make_plant(x, ptype, kind, canvas)
 
-def evolve_plant_growth(plants: list, rng) -> list:
+def evolve_plant_growth(plants: list) -> list:
     now = datetime.now(timezone.utc)
     updated = []
     for plant in plants:
         kind = plant.get('kind', 'ground_plant')
-        born_at = plant.get('born_at')
-        if not born_at:
+        born = _parse_utc(plant.get('born_at'))
+        if born is None:
             updated.append(plant)
             continue
-        try:
-            born_dt = datetime.fromisoformat(born_at)
-            if born_dt.tzinfo is None:
-                born_dt = born_dt.replace(tzinfo=timezone.utc)
-        except ValueError:
-            updated.append(plant)
-            continue
-        age_days = (now - born_dt).total_seconds() / 86400
-        stages = GROWTH_STAGES.get(kind, ['mature'])
-        durations = STAGE_DURATIONS.get(kind, {})
+        age_days = (now - born).total_seconds() / 86400
         cumulative_days = 0
-        target_stage = stages[0]
-        for s in stages:
-            cumulative_days += durations.get(s, 999)
-            target_stage = s
+        for stage in GROWTH_STAGES[kind]:
+            cumulative_days += STAGE_DURATIONS[kind][stage]
             if age_days < cumulative_days:
                 break
         if kind != 'tree_seedling' and age_days > cumulative_days:
             continue
-        plant = dict(plant)
-        plant['growth_stage'] = target_stage
+        plant = dict(plant, growth_stage=stage)
         if kind == 'tree_seedling':
-            plant['type'] = f'seedling_{target_stage}'
+            plant['type'] = f'seedling_{stage}'
         updated.append(plant)
     return updated
 
-def spawn_plant(x, plant_type, canvas):
-    return make_plant(x, plant_type, 'ground_plant', canvas)
+
+def respace_plants(plants: list, canvas: dict, rng) -> list:
+    """Move plants saved under a tighter spacing onto free spots; those that no longer fit are dropped."""
+    placed = []
+    for plant in plants:
+        x = free_x(placed, canvas, rng, plant['x'])
+        if x is not None:
+            placed.append(dict(plant, x=x))
+    return placed
 
 def evolve_plants(state, today_score, rolling_avg, completed_falling, rng, canvas, season='summer', langs=None):
-    plants = evolve_plant_growth(list(state['tree']['plants']), rng)
+    plants = evolve_plant_growth(state['tree']['plants'])
     triggers = check_spawn_triggers(state, today_score, rolling_avg)
     if today_score > 0 and rng.random() < 0.25:
         triggers.append('ambient')
@@ -643,40 +639,18 @@ def evolve_plants(state, today_score, rolling_avg, completed_falling, rng, canva
             plants.append(new_plant)
     return plants
 
-def seed_initial_ecosystem(total: int, rng, canvas, langs=None) -> list:
+def seed_initial_ecosystem(total: int, canvas, langs=None) -> list:
     plants = []
-    if total < 50:
-        target_plants = 1
-        flower_ratio = 0.5
-        tree_chance = 0.0
-    elif total < 200:
-        target_plants = 3
-        flower_ratio = 0.5
-        tree_chance = 0.0
-    elif total < 500:
-        target_plants = 5
-        flower_ratio = 0.4
-        tree_chance = 0.05
-    elif total < 1000:
-        target_plants = 8
-        flower_ratio = 0.4
-        tree_chance = 0.1
-    elif total < 2000:
-        target_plants = 12
-        flower_ratio = 0.35
-        tree_chance = 0.15
-    else:
-        target_plants = 15
-        flower_ratio = 0.3
-        tree_chance = 0.2
+    flower_ratio = 0.5 if total < 200 else 0.4 if total < 1000 else 0.35 if total < 2000 else 0.3
+    tree_chance = 0 if total < 500 else 0.1 if total < 1000 else 0.15 if total < 2000 else 0.2
     eco_rng = random.Random(total * 31 + 7)
     now = datetime.now(timezone.utc)
-    for i in range(target_plants):
+    for _ in range(target_plants(total)):
         x = free_x(plants, canvas, eco_rng)
         if x is None:
             break
         roll = eco_rng.random()
-        if roll < tree_chance and total >= 500:
+        if roll < tree_chance:
             if total >= 2000:
                 stage = 'young_tree'
                 plant_type = 'seedling_young_tree'
@@ -719,21 +693,20 @@ def _wind_animate(cx, cy, amplitude, duration, begin):
     return f'<animateTransform attributeName="transform" type="rotate" values="{vals}" keyTimes="0;0.25;0.5;0.75;1" keySplines="{splines}" calcMode="spline" dur="{duration}s" begin="{begin}s" repeatCount="indefinite"/>'
 
 def _fall_animate(from_x, from_y, drift, drop, duration, begin):
-    return f'<animateTransform attributeName="transform" type="translate" from="{from_x} {from_y}" to="{from_x + drift} {from_y + drop}" dur="{duration}s" begin="{begin}s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0 0.75 1"/>'
+    """Fall and fade share one clock, so the leaf fades out exactly as it lands."""
+    timing = f'dur="{duration}s" begin="-{begin}s" repeatCount="indefinite"'
+    return (f'<animateTransform attributeName="transform" type="translate" from="{from_x} {from_y}" to="{from_x + drift} {from_y + drop}" {timing} calcMode="spline" keyTimes="0;1" keySplines="0.25 0 0.75 1"/>\n'
+            f'<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" {timing}/>')
 
-def _opacity_animate(from_val, to_val, duration, begin, fill='remove'):
-    return f'<animate attributeName="opacity" from="{from_val}" to="{to_val}" dur="{duration}s" begin="{begin}s" fill="{fill}" repeatCount="indefinite"/>'
 
 def blend_hex(c1: str, c2: str, t: float) -> str:
     a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
     b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
     return '#' + ''.join((f'{int(round(x + (y - x) * t)):02x}' for x, y in zip(a, b)))
 
-def rot_attr(x: int, sag: float, pivot: tuple) -> str:
+def rot_attr(sag: float) -> str:
     """Droop: outer growth sags a few px straight down, so it stays attached to the branches below."""
-    if sag <= 0:
-        return ''
-    return f' transform="translate(0 {round(sag, 1)})"'
+    return f' transform="translate(0 {round(sag, 1)})"' if sag > 0 else ''
 
 def build_defs(leaf_colors: list) -> str:
     lines = ['<defs>']
@@ -753,68 +726,49 @@ def build_defs(leaf_colors: list) -> str:
     lines.append('</defs>')
     return '\n'.join(lines)
 
-def render_sky(tod: str, palette: dict, canvas: dict) -> str:
-    bg = palette['sky']
-    lines = [f'<!-- Sky ({tod}) -->', _rect(0, 0, canvas['w'], canvas['h'], bg)]
+def sprite_rects(rows: list, palette: dict, x: int, y: int, flip: bool=False, anchor: str='bottom') -> list:
+    return [_rect(x + dx, y + dy, w, PIXEL_SIZE, color) for dx, dy, w, color in merge_runs(sprite_triples(rows, palette, flip, anchor))]
+
+def render_sky(tod: str, canvas: dict) -> str:
+    """Banded gradient from the zenith to the horizon, plus the sun or moon."""
+    stops = SKY_STOPS[tod]
+    band_h = 2 * PIXEL_SIZE
+    bands = math.ceil(canvas['grass_y'] / band_h)
+    lines = [f'<!-- Sky ({tod}) -->']
+    for i in range(bands):
+        pos = i / (bands - 1) * (len(stops) - 1)
+        k = min(int(pos), len(stops) - 2)
+        lines.append(_rect(0, i * band_h, canvas['w'], band_h, blend_hex(stops[k], stops[k + 1], pos - k)))
     if tod == 'night':
-        mx, my = (340, 30)
-        moon_pixels = [(0, 0), (4, 0), (8, 0), (0, 4), (0, 8), (4, 8)]
-        for ox, oy in moon_pixels:
-            lines.append(_rect(mx + ox, my + oy, PIXEL_SIZE, PIXEL_SIZE, COLORS['moon']))
-    elif tod == 'day':
-        sx, sy = (28, 20)
-        sun_pixels = [(0, -8), (0, -4), (0, 0), (0, 4), (0, 8), (-8, 0), (-4, 0), (4, 0), (8, 0), (-4, -4), (4, -4), (-4, 4), (4, 4)]
-        for ox, oy in sun_pixels:
-            lines.append(_rect(sx + ox, sy + oy, PIXEL_SIZE, PIXEL_SIZE, COLORS['sun']))
-    elif tod == 'dawn':
-        for x in range(0, canvas['w'], PIXEL_SIZE):
-            lines.append(_rect(x, canvas['grass_y'] - PIXEL_SIZE * 3, PIXEL_SIZE, PIXEL_SIZE, '#3a1f5c', f' opacity="0.4"'))
-    elif tod == 'dusk':
-        for x in range(0, canvas['w'], PIXEL_SIZE):
-            lines.append(_rect(x, canvas['grass_y'] - PIXEL_SIZE * 3, PIXEL_SIZE, PIXEL_SIZE, '#8b2500', f' opacity="0.4"'))
+        lines.extend(sprite_rects(MOON_ROWS, MOON_PALETTE, 344, 40, anchor='center'))
+    else:
+        x, y = {'day': (44, 44), 'dawn': (44, canvas['grass_y'] - 64), 'dusk': (356, canvas['grass_y'] - 64)}[tod]
+        lines.append(f'<circle cx="{x + 2}" cy="{y + 2}" r="30" fill="{SUN_PALETTES[tod]["y"]}" opacity="0.18"/>')
+        lines.extend(sprite_rects(SUN_ROWS, SUN_PALETTES[tod], x, y, anchor='center'))
     return '\n'.join(lines)
 
 def render_weather(tod: str, season: str, today_score: int, rng, canvas: dict) -> str:
+    """Negative begin times start every loop mid-flight, so nothing waits parked at its origin."""
     lines = ['<!-- Weather -->']
-    if today_score == 0 and season != 'winter':
-        for i in range(15):
-            x = rng.randint(0, canvas['w'])
-            y = rng.randint(0, canvas['h'] - 40)
-            delay = round(rng.uniform(0, 2), 2)
-            dur = round(rng.uniform(0.4, 0.8), 2)
-            lines.append(f'<line x1="{x}" y1="{y}" x2="{x - 2}" y2="{y + 8}" stroke="#6688aa" stroke-width="1" opacity="0.4">')
-            ch = canvas['h']
-            lines.append(f'  <animateTransform attributeName="transform" type="translate" from="0 0" to="4 {ch}" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>')
-            lines.append(f'  <animate attributeName="opacity" values="0.4;0.2;0.4" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>')
-            lines.append('</line>')
-    if season == 'winter':
-        count = 12 if today_score == 0 else 6
-        for i in range(count):
-            x = rng.randint(0, canvas['w'])
-            y = rng.randint(-20, 0)
-            delay = round(rng.uniform(0, 4), 2)
-            dur = round(rng.uniform(3, 6), 2)
-            drift = rng.randint(-20, 20)
-            lines.append(f'<rect x="{x}" y="{y}" width="2" height="2" fill="#ffffff" opacity="0.6">')
-            ch = canvas['h']
-            lines.append(f'  <animateTransform attributeName="transform" type="translate" from="0 0" to="{drift} {ch + 20}" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>')
-            lines.append(f'  <animate attributeName="opacity" values="0.6;0.3;0.6;0" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>')
-            lines.append('</rect>')
-    if tod in ('day', 'dawn', 'dusk'):
-        cloud_count = 2 if tod == 'day' else 1
-        for i in range(cloud_count):
-            cy = rng.randint(15, 50)
-            delay = round(rng.uniform(0, 10), 2)
-            dur = round(rng.uniform(30, 60), 1)
-            cloud_color = '#ffffff' if tod == 'day' else '#8888aa'
-            opacity = '0.3' if tod == 'day' else '0.2'
-            lines.append(f'<g opacity="{opacity}">')
-            lines.append(f'  <rect x="0" y="{cy}" width="12" height="4" fill="{cloud_color}"/>')
-            lines.append(f'  <rect x="4" y="{cy - 4}" width="8" height="4" fill="{cloud_color}"/>')
-            lines.append(f'  <rect x="-4" y="{cy}" width="4" height="4" fill="{cloud_color}"/>')
-            cw = canvas['w']
-            lines.append(f'  <animateTransform attributeName="transform" type="translate" from="-20 0" to="{cw + 20} 0" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>')
+    cw, ch = canvas['w'], canvas['h']
+    if tod != 'night':
+        fill, shade = {'day': ('#ffffff', '#dcecf7'), 'dawn': ('#ffd9d0', '#d9a3b0'), 'dusk': ('#e89a8a', '#a8607a')}[tod]
+        for i in range(3 if tod == 'day' else 2):
+            dur = rng.randint(70, 120)
+            lines.append('<g opacity="0.8">')
+            lines.append(f'  <animateTransform attributeName="transform" type="translate" from="-60 0" to="{cw + 60} 0" dur="{dur}s" begin="-{round(dur * (i + rng.random()) / 3, 1)}s" repeatCount="indefinite"/>')
+            lines.extend(sprite_rects(CLOUD_ROWS, {'W': fill, 's': shade}, 0, rng.randint(6, 22) * PIXEL_SIZE, i % 2 == 1))
             lines.append('</g>')
+    if season == 'winter':
+        for _ in range(40 if today_score == 0 else 24):
+            size = rng.choice((2, 2, 3))
+            dur = round(rng.uniform(7, 14), 1)
+            lines.append(_rect(rng.randint(0, cw), -4, size, size, '#ffffff', ' opacity="0.8"')[:-2] + f'><animateTransform attributeName="transform" type="translate" from="0 0" to="{rng.randint(-30, 30)} {canvas["grass_y"] + 4}" dur="{dur}s" begin="-{round(rng.uniform(0, dur), 1)}s" repeatCount="indefinite"/></rect>')
+    elif today_score == 0:
+        for _ in range(24):
+            x = rng.randint(0, cw)
+            dur = round(rng.uniform(0.7, 1.1), 2)
+            lines.append(f'<line x1="{x}" y1="-10" x2="{x - 2}" y2="-2" stroke="#6688aa" stroke-width="1" opacity="0.5"><animateTransform attributeName="transform" type="translate" from="0 0" to="-8 {ch}" dur="{dur}s" begin="-{round(rng.uniform(0, dur), 2)}s" repeatCount="indefinite"/></line>')
     return '\n'.join(lines)
 
 def render_fireflies(tod: str, season: str, rng, canvas: dict, count: int) -> str:
@@ -901,6 +855,18 @@ def render_ground(season: str, contribution_days: dict, canvas: dict) -> str:
         lines.append(_rect(0, soil_y, canvas['w'], soil_h, soil_color))
     return '\n'.join(lines)
 
+def render_snow_ground(seed: int, canvas: dict) -> str:
+    """Drifts of settled snow along the meadow, in front of the plants' feet."""
+    rng = random.Random(seed ^ 9157)
+    gy = canvas['grass_y']
+    lines = ['<!-- Snow drifts -->']
+    for _ in range(9):
+        cells = rng.randint(6, 14)
+        x = rng.randint(-4, canvas['w'] // PIXEL_SIZE - 4) * PIXEL_SIZE
+        lines.append(_rect(x, gy - 4, cells * PIXEL_SIZE, PIXEL_SIZE, '#eef5fb'))
+        lines.append(_rect(x + 8, gy - 8, (cells - 4) * PIXEL_SIZE, PIXEL_SIZE, '#ffffff'))
+    return '\n'.join(lines)
+
 def render_roots(total: int, palette: dict, canvas: dict) -> str:
     if total < 10:
         return '<!-- No roots yet -->'
@@ -908,26 +874,26 @@ def render_roots(total: int, palette: dict, canvas: dict) -> str:
     root_depth = min(4, max(1, int(math.log(total + 1, 10) * 2)))
     color = palette['root']
     for i in range(root_depth):
-        y = canvas['trunk_base_y'] + GRASS_ROWS * PIXEL_SIZE + i * PIXEL_SIZE
+        y = canvas['trunk_base_y'] + 2 * PIXEL_SIZE + i * PIXEL_SIZE
         if y >= canvas['h']:
             break
         lines.append(_rect(canvas['trunk_base_x'], y, PIXEL_SIZE, PIXEL_SIZE, color))
     if total >= 30:
         for i in range(min(root_depth, 3)):
             x = canvas['trunk_base_x'] - (i + 1) * PIXEL_SIZE
-            y = canvas['trunk_base_y'] + GRASS_ROWS * PIXEL_SIZE + i * PIXEL_SIZE
+            y = canvas['trunk_base_y'] + 2 * PIXEL_SIZE + i * PIXEL_SIZE
             if 0 <= x < canvas['w'] and y < canvas['h']:
                 lines.append(_rect(x, y, PIXEL_SIZE, PIXEL_SIZE, color))
     if total >= 30:
         for i in range(min(root_depth, 3)):
             x = canvas['trunk_base_x'] + (i + 2) * PIXEL_SIZE
-            y = canvas['trunk_base_y'] + GRASS_ROWS * PIXEL_SIZE + i * PIXEL_SIZE
+            y = canvas['trunk_base_y'] + 2 * PIXEL_SIZE + i * PIXEL_SIZE
             if 0 <= x < canvas['w'] and y < canvas['h']:
                 lines.append(_rect(x, y, PIXEL_SIZE, PIXEL_SIZE, color))
     if total >= 200:
         for i in range(2):
             x = canvas['trunk_base_x'] - (root_depth + i) * PIXEL_SIZE
-            y = canvas['trunk_base_y'] + GRASS_ROWS * PIXEL_SIZE + root_depth * PIXEL_SIZE
+            y = canvas['trunk_base_y'] + 2 * PIXEL_SIZE + root_depth * PIXEL_SIZE
             if 0 <= x < canvas['w'] and y < canvas['h']:
                 lines.append(_rect(x, y, PIXEL_SIZE, PIXEL_SIZE, color))
             x = canvas['trunk_base_x'] + (root_depth + i + 1) * PIXEL_SIZE
@@ -1116,50 +1082,56 @@ def pixel_paths(pixels: list, thickness: int, color_of) -> list:
         by_color[color_of(b['angle'])].append(f"M{x} {b['y']}h{w}v{b['h']}h-{w}z")
     return [f'<path fill="{color}" d="{"".join(cells)}"/>' for color, cells in by_color.items()]
 
-def render_branches(branches: list, scale_params: dict, palette: dict, canvas: dict, wind: float=1.0, droop_deg: float=0.0, pivot: tuple=(0, 0)) -> str:
+def snow_caps(pixels: list, thickness: int, covered: set) -> str:
+    """Snow resting on every branch cell that is open to the sky."""
+    cells = []
+    for b in pixels:
+        if (b['x'], b['y'] - PIXEL_SIZE) not in covered:
+            w = b['w'] * thickness
+            cells.append(f"M{b['x'] - (w - b['w']) // 2} {b['y'] - 1}h{w}v3h-{w}z")
+    return f'<path fill="#f4f9ff" d="{"".join(cells)}"/>' if cells else ''
+
+def render_branches(branches: list, scale_params: dict, palette: dict, canvas: dict, wind: float=1.0, droop_deg: float=0.0, season: str='summer') -> str:
     if not branches:
         return '<!-- No branches -->'
-    thickness = (scale_params or {}).get('branch_thickness', {'trunk': 1, 'mid': 1, 'tip': 1})
+    thickness = scale_params['branch_thickness']
+    covered = {(b['x'], b['y']) for b in branches}
 
     def branch_color(angle):
-        if angle > 100:
-            return palette.get('branch_light', palette['trunk'])
-        elif angle < 80:
-            return palette.get('branch_dark', palette['branch_tip'])
-        return palette.get('branch_base', palette['branch_mid'])
-    trunk_pixels = [b for b in branches if b['depth'] <= 1]
-    mid_pixels = [b for b in branches if 2 <= b['depth'] <= 4]
-    tip_pixels = [b for b in branches if b['depth'] >= 5]
-    lines = ['<!-- Branches -->']
-    if trunk_pixels:
-        lines.append('<g id="wind-trunk">')
-        lines.append(_wind_animate(canvas['trunk_base_x'], canvas['trunk_base_y'], round(0.3 * wind, 2), 10, 0))
-        lines.extend(pixel_paths(trunk_pixels, thickness['trunk'], branch_color))
-        lines.append('</g>')
-    if mid_pixels:
-        cy = min((b['y'] for b in mid_pixels))
-        lines.append('<g id="wind-mid">')
+        return palette['trunk'] if angle > 100 else palette['branch_tip'] if angle < 80 else palette['branch_mid']
+
+    def paths(pixels, layer):
+        drawn = pixel_paths(pixels, thickness[layer], branch_color)
+        if season == 'winter' and layer != 'trunk':
+            drawn.append(snow_caps(pixels, thickness[layer], covered))
+        return drawn
+    layers = defaultdict(list)
+    for b in branches:
+        layers[branch_layer(b['depth'])].append(b)
+    lines = ['<!-- Branches -->', '<g>']
+    lines.append(_wind_animate(canvas['trunk_base_x'], canvas['trunk_base_y'], round(0.3 * wind, 2), 10, 0))
+    lines.extend(paths(layers['trunk'], 'trunk'))
+    lines.append('</g>')
+    if layers['mid']:
+        cy = min((b['y'] for b in layers['mid']))
+        lines.append('<g>')
         lines.append(_wind_animate(canvas['trunk_base_x'], cy, round(1.0 * wind, 2), 7, 0.3))
-        lines.extend(pixel_paths(mid_pixels, thickness['mid'], branch_color))
+        lines.extend(paths(layers['mid'], 'mid'))
         lines.append('</g>')
-    if tip_pixels:
-        band_size = canvas['w'] // 4
-        bands = defaultdict(list)
-        for b in tip_pixels:
-            bands[b['x'] // band_size].append(b)
-        for band_idx in sorted(bands.keys()):
-            bp = bands[band_idx]
-            cx = int(sum((b['x'] for b in bp)) / len(bp))
-            cy = int(sum((b['y'] for b in bp)) / len(bp))
-            lines.append(f'<g{rot_attr(cx, droop_deg, pivot)}>')
-            lines.append(f'<g id="wind-tip-{band_idx}">')
-            lines.append(_wind_animate(cx, cy, round(3.0 * wind, 2), 3.5, band_idx * 0.2))
-            lines.extend(pixel_paths(bp, thickness['tip'], branch_color))
-            lines.append('</g>')
-            lines.append('</g>')
+    band_size = canvas['w'] // 4
+    bands = defaultdict(list)
+    for b in layers['tip']:
+        bands[b['x'] // band_size].append(b)
+    for band_idx, bp in sorted(bands.items()):
+        cx = int(sum((b['x'] for b in bp)) / len(bp))
+        cy = int(sum((b['y'] for b in bp)) / len(bp))
+        lines.append(f'<g{rot_attr(droop_deg)}><g>')
+        lines.append(_wind_animate(cx, cy, round(3.0 * wind, 2), 3.5, round(band_idx * 0.2, 1)))
+        lines.extend(paths(bp, 'tip'))
+        lines.append('</g></g>')
     return '\n'.join(lines)
 
-def render_fruit(branches: list, total: int, ripe: int=0, droop_deg: float=0.0, pivot: tuple=(0, 0)) -> str:
+def render_fruit(branches: list, total: int, ripe: int=0, droop_deg: float=0.0) -> str:
     """Red orbs are contribution milestones; orange ones are ripe fruit from recently merged PRs."""
     count = fruit_count(total)
     ripe = min(ripe, 6)
@@ -1172,9 +1144,13 @@ def render_fruit(branches: list, total: int, ripe: int=0, droop_deg: float=0.0, 
     rng = random.Random(7)
     rng.shuffle(tips)
     lines = ['<!-- Fruit -->']
-    for i, tip in enumerate(tips[:count + ripe]):
+    spots = []
+    for tip in tips:
+        if all((abs(tip['x'] - s['x']) + abs(tip['y'] - s['y']) >= 32 for s in spots)):
+            spots.append(tip)
+    for i, tip in enumerate(spots[:count + ripe]):
         href = 'fruit' if i < count else 'fruit_ripe'
-        lines.append(f'<g{rot_attr(tip["x"], droop_deg, pivot)}>' + _use(href, tip['x'], tip['y'] + PIXEL_SIZE * 2) + '</g>')
+        lines.append(f'<g{rot_attr(droop_deg)}>' + _use(href, tip['x'], tip['y'] + PIXEL_SIZE * 2) + '</g>')
     return '\n'.join(lines)
 
 def render_leaves(leaves: list, canvas: dict, wind: float=1.0, droop_deg: float=0.0, pivot: tuple=(0, 0), depth_at: dict=None) -> str:
@@ -1196,20 +1172,18 @@ def render_leaves(leaves: list, canvas: dict, wind: float=1.0, droop_deg: float=
             bands[(x // band_w, deep)].append(_use(f'leaf-{color_idx}', x, y))
         elif state == 'falling':
             drop = max(0, canvas['grass_y'] - y)
-            fade_begin = round(delay + duration * 0.8, 2)
             lines.append('<g>')
             lines.append(_fall_animate(x, y, drift, drop, duration, delay))
-            lines.append(_opacity_animate(1, 0, round(duration * 0.2, 2), fade_begin))
             lines.append(_use(f'leaf-{color_idx}', 0, 0))
             lines.append('</g>')
         elif state == 'regrowing':
-            lines.append(f'<g{rot_attr(x, droop_deg, pivot) if deep else ""}>')
+            lines.append(f'<g{rot_attr(droop_deg) if deep else ""}>')
             lines.append(f'<animate attributeName="opacity" from="0" to="1" dur="2s" begin="{delay}s" fill="freeze"/>')
             lines.append(_use(f'leaf-{color_idx}', x, y))
             lines.append('</g>')
     for (band, deep), uses in sorted(bands.items()):
         cx = band * band_w + band_w // 2
-        lines.append(f'<g{rot_attr(cx, droop_deg, pivot) if deep else ""}><g>')
+        lines.append(f'<g{rot_attr(droop_deg) if deep else ""}><g>')
         lines.append(_wind_animate(cx, pivot[1], round(2.2 * wind, 2), round(3.2 + band * 0.3, 1), round(band * 0.25, 2)))
         lines.extend(uses)
         lines.append('</g></g>')
@@ -1314,80 +1288,53 @@ def render_plants(plants: list, canvas: dict, tod: str='day', wind: float=1.0) -
         lines.append('</g>')
     return '\n'.join(lines)
 
-CREATURE_UNLOCKS = {'butterfly': {'min_contributions': 100, 'seasons': ['spring', 'summer'], 'time': ['day', 'dawn']}, 'bird': {'min_contributions': 500, 'seasons': None, 'time': ['day', 'dawn', 'dusk']}, 'owl': {'min_contributions': 500, 'seasons': None, 'time': ['night']}, 'squirrel': {'min_contributions': 1000, 'seasons': None, 'time': None}, 'beehive': {'min_contributions': 2000, 'seasons': ['spring', 'summer'], 'time': None}}
-CREATURE_PIXEL_SHAPES = {'butterfly': [(-4, -4), (4, -4), (-4, 0), (0, 0), (4, 0), (0, -4)], 'bird': [(-8, 0), (-4, -4), (0, -4), (4, -4), (8, 0), (0, 0)], 'owl': [(-4, -8), (0, -8), (4, -8), (-4, -4), (0, -4), (4, -4), (-8, -4), (8, -4), (-4, 0), (4, 0)], 'squirrel': [(0, 0), (0, -4), (0, -8), (4, -8), (4, -12), (-4, -4)], 'beehive': [(-4, -4), (0, -4), (4, -4), (-8, 0), (-4, 0), (0, 0), (4, 0), (8, 0), (-4, 4), (0, 4), (4, 4), (0, -8)]}
-CREATURE_COLORS = {'butterfly': '#e91e8c', 'bird': '#4a6a8a', 'owl': '#8a7a6a', 'squirrel': '#b5651d', 'beehive': '#daa520'}
-PIXEL_FONT = {'0': [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2), (0, 3), (2, 3), (0, 4), (1, 4), (2, 4)], '1': [(1, 0), (1, 1), (1, 2), (1, 3), (1, 4)], '2': [(0, 0), (1, 0), (2, 0), (2, 1), (0, 2), (1, 2), (2, 2), (0, 3), (0, 4), (1, 4), (2, 4)], '3': [(0, 0), (1, 0), (2, 0), (2, 1), (0, 2), (1, 2), (2, 2), (2, 3), (0, 4), (1, 4), (2, 4)], '4': [(0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2), (2, 3), (2, 4)], '5': [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 3), (0, 4), (1, 4), (2, 4)], '6': [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (1, 2), (2, 2), (0, 3), (2, 3), (0, 4), (1, 4), (2, 4)], '7': [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4)], '8': [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2), (0, 3), (2, 3), (0, 4), (1, 4), (2, 4)], '9': [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2), (2, 3), (0, 4), (1, 4), (2, 4)], 'K': [(0, 0), (2, 0), (0, 1), (1, 1), (0, 2), (0, 3), (1, 3), (0, 4), (2, 4)], '.': [(1, 4)], ' ': []}
-RANK_THRESHOLDS = [(0, 'Seed'), (50, 'Sprout'), (200, 'Sapling'), (500, 'Tree'), (1000, 'Oak'), (2000, 'Ancient'), (5000, 'Forest'), (10000, 'Legend')]
+CREATURE_UNLOCKS = {'bird': {'min_contributions': 500, 'seasons': None, 'time': ['day', 'dawn', 'dusk']}, 'owl': {'min_contributions': 500, 'seasons': None, 'time': ['night']}, 'squirrel': {'min_contributions': 1000, 'seasons': None, 'time': None}, 'beehive': {'min_contributions': 2000, 'seasons': ['spring', 'summer'], 'time': None}}
+CREATURE_ROWS = {
+    'bird': ['..bb...', '.bkbo..', '.bbb...', 'BbrrB..', '.Brr...', '..f....'],
+    'owl': ['h...h', 'hhhhh', 'eKhKe', 'hhohh', 'HwwwH', 'HwwwH', '.f.f.'],
+    'squirrel': ['.tTt.....', 'tTTTt.s.s', 'tTTTt.sss', '.tTTt.sks', '..tTtssss', '..tTsswws', '...tssww.', '...ssssss'],
+    'beehive': ['...h...', '..yyy..', '.YYYYY.', '.yyyyy.', 'YYYkYYY', '.yyyyy.', '..YYY..'],
+}
+CREATURE_PALETTES = {
+    'bird': {'b': '#3f7fc4', 'B': '#2b5a92', 'r': '#f08a4b', 'k': '#101820', 'o': '#f5b83d', 'f': '#6a4a2a'},
+    'owl': {'h': '#8a6a4a', 'H': '#6b4f35', 'e': '#8a6a4a', 'K': '#ffd84a', 'o': '#e8973a', 'w': '#d9c4a0', 'f': '#e8973a'},
+    'squirrel': {'t': '#a8541c', 'T': '#d9803a', 's': '#b5651d', 'k': '#1a120a', 'w': '#f0d9b5'},
+    'beehive': {'h': '#5d3a1a', 'y': '#daa520', 'Y': '#f0c24a', 'k': '#3a2408'},
+}
 
-def get_rank(total: int) -> str:
-    rank = 'Seed'
-    for threshold, name in RANK_THRESHOLDS:
-        if total >= threshold:
-            rank = name
-    return rank
 
-def render_creatures(branches: list, total: int, season: str, tod: str, rng) -> str:
-    tips = [b for b in branches if b['depth'] >= 4]
-    if not tips:
+def creature_spot(name: str, branches: list, canvas: dict) -> tuple:
+    """Birds perch on top of the canopy, the hive hangs under it, the squirrel sits by the trunk."""
+    if name == 'squirrel':
+        return canvas['trunk_base_x'] + 40, canvas['grass_y']
+    columns = defaultdict(list)
+    for b in branches:
+        if b['depth'] >= 2:
+            columns[b['x']].append(b['y'])
+    xs = sorted(columns)
+    if name == 'beehive':
+        x = xs[len(xs) * 3 // 4]
+        return x, max(columns[x]) + 5 * PIXEL_SIZE
+    x = xs[len(xs) * (2 if name == 'owl' else 1) // 3]
+    return x, min(columns[x]) - PIXEL_SIZE
+
+def render_creatures(branches: list, total: int, season: str, tod: str, canvas: dict, rng) -> str:
+    if not any((b['depth'] >= 4 for b in branches)):
         return '<!-- No branches for creatures -->'
     lines = ['<!-- Creatures -->']
-    for creature, req in CREATURE_UNLOCKS.items():
-        if total < req['min_contributions']:
+    for name, req in CREATURE_UNLOCKS.items():
+        if total < req['min_contributions'] or (req['seasons'] and season not in req['seasons']) or (req['time'] and tod not in req['time']):
             continue
-        if req['seasons'] and season not in req['seasons']:
-            continue
-        if req['time'] and tod not in req['time']:
-            continue
-        tip = tips[zlib.crc32(creature.encode()) % len(tips)]
-        cx, cy = (tip['x'], tip['y'] - 8)
-        color = CREATURE_COLORS[creature]
-        lines.append(f'<g class="creature-{creature}">')
-        if creature == 'butterfly':
-            dx, dy = (rng.randint(-20, 20), rng.randint(-15, 15))
-            lines.append(f'  <animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0" dur="{rng.randint(4, 8)}s" repeatCount="indefinite"/>')
-        else:
-            lines.append(f'  <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 1;0 0" dur="{round(rng.uniform(2, 4), 1)}s" begin="{round(rng.uniform(0, 3), 2)}s" repeatCount="indefinite"/>')
-        for ox, oy in CREATURE_PIXEL_SHAPES[creature]:
-            lines.append('  ' + _rect(cx + ox, cy + oy, PIXEL_SIZE, PIXEL_SIZE, color))
+        x, y = creature_spot(name, branches, canvas)
+        lines.append('<g>')
+        lines.append(f'  <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 0" keyTimes="0;0.08;0.16;1" dur="{round(rng.uniform(3, 5), 1)}s" repeatCount="indefinite"/>')
+        lines.extend(sprite_rects(CREATURE_ROWS[name], CREATURE_PALETTES[name], x, y))
         lines.append('</g>')
     return '\n'.join(lines)
 
-def render_pixel_text(text: str, start_x: int, start_y: int, color: str, scale: int=1) -> str:
-    lines = []
-    cursor_x = start_x
-    for char in text.upper():
-        pixels = PIXEL_FONT.get(char, [])
-        for px, py in pixels:
-            x = cursor_x + px * (scale + 1)
-            y = start_y + py * (scale + 1)
-            lines.append(_rect(x, y, scale, scale, color))
-        cursor_x += 4 * (scale + 1)
-    return '\n'.join(lines)
 
-def render_hud(total: int, streak: int, season: str, tod: str, canvas: dict) -> str:
-    lines = ['<!-- HUD -->']
-    panel_x = canvas['w'] - 85
-    panel_y = 8
-    lines.append(f'<rect x="{panel_x}" y="{panel_y}" width="78" height="40" rx="2" fill="#000000" opacity="0.35"/>')
-    total_str = f'{total}' if total < 10000 else f'{total / 1000:.1f}K'
-    text_color = '#e0e0e0'
-    lines.append(render_pixel_text(total_str, panel_x + 4, panel_y + 4, text_color, 1))
-    if streak > 0:
-        fx = panel_x + 4
-        fy = panel_y + 16
-        lines.append(_rect(fx, fy, 2, 2, '#ff6633'))
-        lines.append(_rect(fx, fy - 2, 2, 2, '#ffaa33'))
-        lines.append(_rect(fx + 2, fy, 2, 2, '#ff4411'))
-        lines.append(render_pixel_text(str(streak), fx + 8, fy - 2, text_color, 1))
-    rank = get_rank(total)
-    rank_color = '#8bc34a' if total < 1000 else '#f0c040' if total < 5000 else '#ff6633'
-    lines.append(render_pixel_text(rank, panel_x + 4, panel_y + 28, rank_color, 1))
-    return '\n'.join(lines)
-
-def generate_svg(state: dict, canvas: dict, path: str=SVG_FILE) -> None:
+def generate_svg(state: dict, branches: list, canvas: dict, path: str=SVG_FILE) -> None:
     total = state.get('total_contributions', 0)
-    branches = state['tree'].get('branches', [])
     leaves = state['tree'].get('leaves', [])
     plants = state['tree'].get('plants', [])
     activity = state.get('activity', {})
@@ -1413,9 +1360,9 @@ def generate_svg(state: dict, canvas: dict, path: str=SVG_FILE) -> None:
         depth_at[key] = max(depth_at.get(key, 0), b['depth'])
     parts = []
     cw, ch = (canvas['w'], canvas['h'])
-    parts.append(f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" preserveAspectRatio="xMidYMid meet">')
+    parts.append(f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gitwood-title" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" preserveAspectRatio="xMidYMid meet">\n<title id="gitwood-title">{season.capitalize()} {tod} pixel-art tree grown from {total:,} GitHub contributions, {activity.get("streak", 0)}-day streak</title>')
     parts.append(build_defs(leaf_colors))
-    parts.append(render_sky(tod, palette, canvas))
+    parts.append(render_sky(tod, canvas))
     parts.append(render_stars(star_rng, tod, canvas))
     parts.append(render_weather(tod, season, score, weather_rng, canvas))
     if activity.get('celebrate_24h', 0) > 0:
@@ -1424,15 +1371,17 @@ def generate_svg(state: dict, canvas: dict, path: str=SVG_FILE) -> None:
     if inactive >= 7:
         parts.append(render_frost(canvas, weather_rng))
     parts.append(render_roots(total, palette, canvas))
-    parts.append(render_branches(branches, scale_params, palette, canvas, wind, droop_deg, pivot))
+    parts.append(render_branches(branches, scale_params, palette, canvas, wind, droop_deg, season))
     parts.append(render_moss(total, scale_params, canvas))
     parts.append(render_leaves(leaves, canvas, wind, droop_deg, pivot, depth_at))
-    parts.append(render_fruit(branches, total, activity.get('merged_prs', 0), droop_deg, pivot))
+    parts.append(render_fruit(branches, total, activity.get('merged_prs', 0), droop_deg))
     parts.append(render_grass(season, seed, canvas, centers, total, wind, 'back'))
     parts.append(render_plants(plants, canvas, tod, wind))
     parts.append(render_grass(season, seed, canvas, centers, total, wind, 'front'))
+    if season == 'winter':
+        parts.append(render_snow_ground(seed, canvas))
     parts.append(render_bees(plants, tod, season, canvas, random.Random(seed + 13)))
-    parts.append(render_creatures(branches, total, season, tod, random.Random(seed + 7)))
+    parts.append(render_creatures(branches, total, season, tod, canvas, random.Random(seed + 7)))
     parts.append(render_butterflies(stars, tod, season, random.Random(seed + 11), canvas))
     tint = {'night': ('#0b1236', 0.38), 'dusk': ('#3a1a30', 0.14), 'dawn': ('#2a2050', 0.12)}.get(tod)
     if tint:
@@ -1465,7 +1414,9 @@ def target_plants(total: int) -> int:
 def run(username: str, token: str, args, initial: bool=False) -> None:
     print(f"[gitwood] {('Initial' if initial else 'Update')} run for @{username} (tz={TZ})")
     state = load_state(args.state)
-    fresh = initial or not state.get('username') or not state['tree'].get('branches')
+    if state.get('username') not in ('', username):
+        state = empty_state()  # a fork must not inherit the original owner's totals
+    fresh = initial or not state.get('username') or not state.get('canvas')
     state['seed'] = zlib.crc32(username.encode())
     state['timezone'] = str(TZ)
     print('[gitwood] Fetching recent events via REST API...')
@@ -1509,7 +1460,7 @@ def run(username: str, token: str, args, initial: bool=False) -> None:
         state['activity']['last_high_day'] = None
     state = update_activity(state, streak, score, last_high_day=None, inactive_days=inactive, **extra)
     old_canvas = state.get('canvas')
-    canvas = compute_canvas_size(total, max(len(state['tree'].get('plants', [])), target_plants(total) if fresh else 0))
+    canvas = compute_canvas_size(total)
     if old_canvas and old_canvas['h'] != canvas['h']:
         dy = canvas['trunk_base_y'] - old_canvas['trunk_base_y']
         print(f"[gitwood] Canvas resized ({old_canvas['h']} -> {canvas['h']})! Shifting Y by {dy}px")
@@ -1519,10 +1470,9 @@ def run(username: str, token: str, args, initial: bool=False) -> None:
     state['canvas'] = canvas
     old_total = state.get('total_contributions', 0)
     state = update_metadata(state, total, username, yearly_cache)
-    branches = build_branches(total, canvas, state['seed'])
-    state['tree']['branches'] = branches
-    print(f'[gitwood] Tree: {old_total} -> {total} contributions, {len(branches)} branch pixels')
     season = get_season()
+    branches = build_branches(total, canvas, state['seed'], season)
+    print(f'[gitwood] Tree: {old_total} -> {total} contributions, {len(branches)} branch pixels')
     anchors = collect_leaf_anchors(branches)
     rng = random.Random(total + int(datetime.now(timezone.utc).timestamp()) % 10000)
     vitality = 1.0 - min(0.7, max(0, inactive - 2) * 0.1)
@@ -1530,31 +1480,15 @@ def run(username: str, token: str, args, initial: bool=False) -> None:
     state['tree']['leaves'] = leaves
     print(f'[gitwood] Leaves: {len(leaves)} active, {len(completed_falling)} fell | season={season}')
     if fresh and not state['tree'].get('plants'):
-        state['tree']['plants'] = seed_initial_ecosystem(total, rng, canvas, langs)
-    if state.get('layout', 0) < 2:
-        placed = []
-        for plant in state['tree']['plants']:
-            x = free_x(placed, canvas, rng)
-            if x is None:
-                continue
-            if plant.get('kind') != 'tree_seedling':
-                # refresh the pre-habitat plants so the meadow follows the season and language mix
-                ptype, kind = pick_plant(season, rng, langs)
-                age = rng.randint(3, 14) if kind == 'flower' else rng.randint(0, 25)
-                plant = make_plant(x, ptype, kind, canvas, (datetime.now(timezone.utc) - timedelta(days=age)).isoformat())
-            placed.append(dict(plant, x=x))
-        state['tree']['plants'] = placed
-        state['layout'] = 2
+        state['tree']['plants'] = seed_initial_ecosystem(total, canvas, langs)
+    if state.get('layout', 0) < 3:
+        state['tree']['plants'] = respace_plants(state['tree']['plants'], canvas, rng)
+        state['layout'] = 3
     state['tree']['plants'] = evolve_plants(state, score, rolling_avg, completed_falling, rng, canvas, season, langs)
     print(f"[gitwood] Plants: {len(state['tree']['plants'])}")
     save_state(state, args.state)
-    generate_svg(state, canvas, args.output)
+    generate_svg(state, branches, canvas, args.output)
 
-def run_initial(username: str, token: str, args) -> None:
-    run(username, token, args, initial=True)
-
-def run_update(username: str, token: str, args) -> None:
-    run(username, token, args)
 
 def run_demo(args):
     total = int(args.username) if args.username.isdigit() else 500
@@ -1569,18 +1503,17 @@ def run_demo(args):
     streak = check_streak(state['contribution_days'])
     score = recent_score(state['contribution_days'])
     state = update_activity(state, streak, score, last_high_day=None, inactive_days=days_inactive(state['contribution_days']), merged_prs=2, celebrate_24h=1)
-    canvas = compute_canvas_size(total, target_plants(total))
+    canvas = compute_canvas_size(total)
     canvas['patches'] = patch_centers(state['seed'], canvas)
     state['canvas'] = canvas
-    branches = build_branches(total, canvas, state['seed'])
-    state['tree']['branches'] = branches
     season = get_season()
+    branches = build_branches(total, canvas, state['seed'], season)
     rng = random.Random(total + 1)
     leaves, _ = evolve_leaves([], collect_leaf_anchors(branches), score, total, rng, season)
     state['tree']['leaves'] = leaves
-    state['tree']['plants'] = seed_initial_ecosystem(total, rng, canvas, state['languages'])
+    state['tree']['plants'] = seed_initial_ecosystem(total, canvas, state['languages'])
     save_state(state, args.state)
-    generate_svg(state, canvas, args.output)
+    generate_svg(state, branches, canvas, args.output)
     print(f"[gitwood] Demo generated: {total} contributions, {len(branches)} branches, {len(leaves)} leaves, {len(state['tree']['plants'])} plants")
 
 def main():
@@ -1594,9 +1527,8 @@ def main():
         sys.exit(1)
     if args.demo:
         run_demo(args)
-    elif args.mode == 'initial':
-        run_initial(args.username, token, args)
     else:
-        run_update(args.username, token, args)
+        run(args.username, token, args, initial=args.mode == 'initial')
+
 if __name__ == '__main__':
     main()
