@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 5013,
-  "last_update": "2026-12-26T14:11:51.506702+00:00",
+  "total_contributions": 5045,
+  "last_update": "2026-12-26T20:54:38.718665+00:00",
   "tree": {
     "leaves": [
       {
@@ -1282,7 +1282,7 @@
       {
         "x": 204,
         "y": 148,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 3.15,
         "duration": 3.28,
@@ -1295,7 +1295,7 @@
       {
         "x": 92,
         "y": 144,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 0.07,
         "duration": 3.84,
@@ -1308,7 +1308,7 @@
       {
         "x": 204,
         "y": 136,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 4.48,
         "duration": 2.81,
@@ -1321,7 +1321,7 @@
       {
         "x": 284,
         "y": 192,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 3,
         "delay": 4.23,
         "duration": 3.74,
@@ -1334,7 +1334,7 @@
       {
         "x": 160,
         "y": 196,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 1,
         "delay": 0.74,
         "duration": 3.53,
@@ -1347,7 +1347,7 @@
       {
         "x": 212,
         "y": 188,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 3.35,
         "duration": 4.4,
@@ -1360,7 +1360,7 @@
       {
         "x": 164,
         "y": 168,
-        "state": "regrowing",
+        "state": "attached",
         "color_idx": 2,
         "delay": 2.75,
         "duration": 4.42,
@@ -1537,8 +1537,8 @@
     ]
   },
   "activity": {
-    "streak": 48,
-    "recent_score": 16,
+    "streak": 49,
+    "recent_score": 29,
     "last_high_day": null,
     "inactive_days": 0,
     "merged_prs": 0,
@@ -1866,7 +1866,8 @@
     "2026-12-23": 9,
     "2026-12-24": 15,
     "2026-12-25": 85,
-    "2026-12-26": 16
+    "2026-12-26": 29,
+    "2026-12-27": 19
   },
   "canvas": {
     "w": 400,
@@ -1884,8 +1885,8 @@
     ]
   },
   "languages": {
-    "Other": 1,
-    "Python": 1
+    "Python": 1,
+    "Other": 1
   },
   "stars": 2,
   "seed": 173581982,
