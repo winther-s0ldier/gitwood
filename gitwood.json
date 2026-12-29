@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 5534,
-  "last_update": "2026-12-29T15:47:40.358964+00:00",
+  "total_contributions": 5664,
+  "last_update": "2026-12-29T22:43:51.178920+00:00",
   "tree": {
     "leaves": [
       {
@@ -1373,15 +1373,6 @@
     ],
     "plants": [
       {
-        "x": 355,
-        "y": 346,
-        "type": "fern",
-        "kind": "ground_plant",
-        "growth_stage": "withered",
-        "born_at": "2026-11-13T20:24:12.600120+00:00",
-        "size": 1
-      },
-      {
         "x": 134,
         "y": 346,
         "type": "fern",
@@ -1524,12 +1515,30 @@
         "growth_stage": "sprout",
         "born_at": "2026-12-29T15:47:40.384980+00:00",
         "size": 1
+      },
+      {
+        "x": 359,
+        "y": 348,
+        "type": "shrub",
+        "kind": "ground_plant",
+        "growth_stage": "sprout",
+        "born_at": "2026-12-29T22:43:51.196005+00:00",
+        "size": 1
+      },
+      {
+        "x": 323,
+        "y": 348,
+        "type": "snowdrop",
+        "kind": "ground_plant",
+        "growth_stage": "sprout",
+        "born_at": "2026-12-29T22:43:51.196071+00:00",
+        "size": 1
       }
     ]
   },
   "activity": {
-    "streak": 51,
-    "recent_score": 95,
+    "streak": 52,
+    "recent_score": 150,
     "last_high_day": null,
     "inactive_days": 0,
     "merged_prs": 0,
@@ -1860,7 +1869,8 @@
     "2026-12-26": 47,
     "2026-12-27": 286,
     "2026-12-28": 95,
-    "2026-12-29": 95
+    "2026-12-29": 150,
+    "2026-12-30": 75
   },
   "canvas": {
     "w": 400,
