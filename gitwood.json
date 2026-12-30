@@ -1,8 +1,8 @@
 {
   "version": 2,
   "username": "winther-s0ldier",
-  "total_contributions": 5664,
-  "last_update": "2026-12-29T22:43:51.178920+00:00",
+  "total_contributions": 5683,
+  "last_update": "2026-12-30T15:10:54.224370+00:00",
   "tree": {
     "leaves": [
       {
@@ -138,12 +138,12 @@
       {
         "x": 256,
         "y": 136,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 3,
         "delay": 2.75,
         "duration": 4.18,
         "drift": -2,
-        "fell_at": null,
+        "fell_at": "2026-12-30T15:10:54.238396+00:00",
         "season": "winter",
         "attached_at": "2026-12-26T05:54:04.942276+00:00",
         "lifespan_days": 5
@@ -788,12 +788,12 @@
       {
         "x": 120,
         "y": 156,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 2,
         "delay": 4.74,
         "duration": 3.63,
         "drift": 2,
-        "fell_at": null,
+        "fell_at": "2026-12-30T15:10:54.238396+00:00",
         "season": "winter",
         "attached_at": "2026-12-26T05:54:04.942651+00:00",
         "lifespan_days": 5
@@ -1126,12 +1126,12 @@
       {
         "x": 128,
         "y": 144,
-        "state": "attached",
+        "state": "falling",
         "color_idx": 2,
         "delay": 0.8,
         "duration": 3.91,
         "drift": 5,
-        "fell_at": null,
+        "fell_at": "2026-12-30T15:10:54.238396+00:00",
         "season": "winter",
         "attached_at": "2026-12-26T05:54:04.942846+00:00",
         "lifespan_days": 5
@@ -1538,7 +1538,7 @@
   },
   "activity": {
     "streak": 52,
-    "recent_score": 150,
+    "recent_score": 93,
     "last_high_day": null,
     "inactive_days": 0,
     "merged_prs": 0,
@@ -1869,8 +1869,8 @@
     "2026-12-26": 47,
     "2026-12-27": 286,
     "2026-12-28": 95,
-    "2026-12-29": 150,
-    "2026-12-30": 75
+    "2026-12-29": 151,
+    "2026-12-30": 93
   },
   "canvas": {
     "w": 400,
